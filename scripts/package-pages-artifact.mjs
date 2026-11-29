@@ -21,11 +21,13 @@ function checkLinks(dir) {
   }
 }
 checkLinks(site);
-const required = ['.nojekyll', '.well-known/agent.json', 'deployment-sha.txt', 'api/v1/identity.json', 'api/v1/archive.json', 'api/v1/actions.json', 'llms.txt', 'ai.txt'];
+const required = ['.nojekyll', '.well-known/agent.json', '.well-known/tdmrep.json', 'deployment-sha.txt', 'api/v1/identity.json', 'api/v1/archive.json', 'api/v1/actions.json', 'llms.txt', 'ai.txt'];
 for (const file of required) {
   if (!fs.statSync(path.join(site, file)).isFile()) throw new Error(`Required file missing: ${file}`);
 }
 JSON.parse(fs.readFileSync(path.join(site, '.well-known/agent.json'), 'utf8'));
+const tdm = JSON.parse(fs.readFileSync(path.join(site, '.well-known/tdmrep.json'), 'utf8'));
+if (!Array.isArray(tdm) || !tdm.length) throw new Error('Missing TDM reservation rules');
 fs.mkdirSync(path.dirname(archive), { recursive: true });
 const packed = spawnSync('tar', ['--dereference', '--hard-dereference', '--directory', site, '-cf', archive, '.'], { encoding: 'utf8' });
 if (packed.status !== 0) throw new Error(`Pages archive failed: ${packed.stderr}`);
