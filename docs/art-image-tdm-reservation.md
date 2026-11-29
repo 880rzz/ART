@@ -1,0 +1,7 @@
+# ART image TDM reservation
+
+GitHub Pages publishes an image-specific [TDM Reservation Protocol](https://www.w3.org/community/reports/tdmrep/CG-FINAL-tdmrep-20240510/) declaration at `/.well-known/tdmrep.json`. It reserves text and data mining rights, including AI training, where the rights holder may reserve them. It is a machine-readable rights signal, not copy protection; mandatory exceptions and existing licences are unaffected.
+
+The build requires a local picture, matching individual `ImageObject` credits, a copyright notice, the canonical artist identity and the proprietary ART licence. Only curated ART exhibition and portfolio pictures (and the individually credited signature image) are in scope, not every file under `assets/img`. Any conflicting structured image record is excluded. The responsive homepage gallery builder's mapped outputs are included only where the original qualifies. EUFÓRIA, previously licensed or unresolved works, book covers, branding, third-party and unverified works are outside this declaration. To expand the coverage, verify each file's source, licence and derivative provenance rather than relaxing the selector.
+
+This release does not alter image files, add watermarks or embed a new IPTC tag. HTML content and existing discovery/indexing controls are not changed. An unlisted URL has no declaration under this file; that is not permission to use it. The build validates its output and checks that the published JSON parses and agrees with the eligible source paths on the exact deployed commit.

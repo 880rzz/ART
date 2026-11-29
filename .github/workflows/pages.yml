@@ -23,6 +23,7 @@ jobs:
     timeout-minutes: 125
     outputs:
       artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      tdm_sha: ${{ steps.prepare.outputs.tdm_sha }}
     steps:
       - name: Check out verified source
         uses: actions/checkout@v7
@@ -43,6 +44,7 @@ jobs:
           node tools/audit-single-public-phone.mjs
 
       - name: Prepare immutable Pages artifact
+        id: prepare
         shell: bash
         run: |
           set -euo pipefail
@@ -56,6 +58,8 @@ jobs:
           # master photographs in git are never recompressed or overwritten.
           python -m pip install --disable-pip-version-check --no-cache-dir 'Pillow==12.3.0'
           python scripts/generate-responsive-gallery.py _site
+          python scripts/build-art-image-tdm.py _site --write-artifact
+          echo "tdm_sha=$(sha256sum _site/.well-known/tdmrep.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           # Keep the source repository modular and auditable, but ship a lean
           # production artifact: local CSS files are bundled per page shape,
           # homepage LCP discovery is explicit, and below-fold gallery plates
@@ -281,6 +285,8 @@ jobs:
 
       - name: Verify exact archive commit is live
         shell: bash
+        env:
+          EXPECTED_TDM_SHA: ${{ needs.build.outputs.tdm_sha }}
         run: |
           set -euo pipefail
           expected="$GITHUB_SHA"
@@ -306,6 +312,10 @@ jobs:
           test -s /tmp/art-live-bundle.css
           curl -fsSL --max-time 20 -o /tmp/art-live-responsive.webp "https://www.banhalmi.art/assets/img/best-of/responsive/best-of-01-640.webp?deploy=$expected"
           test -s /tmp/art-live-responsive.webp
+
+          curl -fsSL --max-time 20 -o /tmp/art-live-tdmrep.json "https://www.banhalmi.art/.well-known/tdmrep.json?deploy=$expected"
+          printf '%s  %s\n' "$EXPECTED_TDM_SHA" /tmp/art-live-tdmrep.json | sha256sum --check
+          python3 scripts/build-art-image-tdm.py . --check-live-file /tmp/art-live-tdmrep.json
 
           # Authority-transfer regression gate: critical retired commercial ART routes
           # must serve the committed migration stubs on the canonical production domain.
