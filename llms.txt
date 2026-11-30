@@ -74,9 +74,6 @@
 
 - [A menopauza szexi](https://www.banhalmi.art/books/book-menopauza-szexi.html): 2026; see ai.txt.
 
-## External artistic portfolio and community photography
-- [A Jelenlét](https://fotoklikk.net/creators/banhalmi-norbert/portfolio/247) is a portfolio selection presented on FotoKlikk; it is not an independent review or an exhibition listing.
-- [ORF report](https://volksgruppen.orf.at/magyarok/stories/3359672/): Vienna Hungarian School 2026 summer celebration; joint gallery credit BMI/Bánhalmi, Seidler.
-- [Bécsi Napló announcement](https://www.becsinaplo.at/post/xxvii-becsi-magyar-tanchaztalalkozo): the 2026 Vienna folk-dance announcement reuses Norbert Bánhalmi’s photograph from 2025. [Bécsi Napló tribute](https://www.becsinaplo.at/post/tarcsai-helga-1970-2026-egy-%C3%A9let-a-k%C3%B6z%C3%B6ss%C3%A9g%C3%A9rt-a-n%C3%A9pt%C3%A1nc%C3%A9rt-%C3%A9s-a-magyar-kult%C3%BAr%C3%A1%C3%A9rt): older photographs carry his named credit.
-- [Napraforgók association](https://www.napraforgok.at/vezetoseg): a published image credits Norbert Bánhalmi in the association’s traditional-costume digitisation project. These sources document publication and credit, not commissions or endorsements.
-- [AMIT conference resources](https://amit-ny.org/hirek/312-ix-hetvegi-magyar-iskolak-talalkozoja-2026) names Norbert Bánhalmi as initiator of the VIPACH online photography club and describes the youth heritage project. The resource describes planned overseas activities, not completed ones.
+## External references
+- [FotoKlikk portfolio](https://fotoklikk.net/creators/banhalmi-norbert/portfolio/247): selected works, not a review.
+- [Community work and source credits](https://www.banhalmi.art/community.html#community-photo-sources): ORF, Bécsi Napló, Napraforgók and AMIT.
