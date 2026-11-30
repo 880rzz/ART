@@ -73,3 +73,7 @@
 - Only discreet curatorial or artwork-licensing email correspondence is available in the footer.
 
 - [A menopauza szexi](https://www.banhalmi.art/books/book-menopauza-szexi.html): 2026; see ai.txt.
+
+## External references
+- [FotoKlikk portfolio](https://fotoklikk.net/creators/banhalmi-norbert/portfolio/247): selected works, not a review.
+- [Community work and source credits](https://www.banhalmi.art/community.html#community-photo-sources): ORF, Bécsi Napló, Napraforgók and AMIT.
