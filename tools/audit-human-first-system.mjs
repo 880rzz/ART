@@ -44,10 +44,22 @@ for(const [,url]of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)){
  }
  const key=relative.replace(/^(?:hu|de-at)\//,'');if(!groups.has(key))groups.set(key,[]);groups.get(key).push({relative,external:[...new Set(external)].sort()});
 }
+const youthFilmProgramme = {
+ 'community.html': 'https://culture.hu/hu/wien/hirek/70-jahre-ungarnaufstand-1956-2-2',
+ 'hu/community.html': 'https://culture.hu/hu/wien/hirek/70-jahre-ungarnaufstand-1956-2-2',
+ 'de-at/community.html': 'https://culture.hu/de/wien/beitrage/70-jahre-ungarnaufstand-1956-2'
+};
+const youthFilmUrls = new Set(Object.values(youthFilmProgramme));
+for(const [relative, url] of Object.entries(youthFilmProgramme)) {
+ const page = groups.get('community.html')?.find(entry => entry.relative === relative);
+ if(!page?.external.includes(url) || page.external.some(u => youthFilmUrls.has(u) && u !== url)) {
+  errors.push(relative+': wrong official 1956 youth film programme language');
+ }
+}
 for(const entries of groups.values())for(const e of entries.slice(1)){
  // Existing localized ecosystem destinations intentionally differ. Compare evidence URLs.
  const evidence=values=>values.filter(u=>!/[?&]lang=|banhalmiphotography\.com|norbertbanhalmi\.com|banhalmi\.(at|hu)|banhalminorbert\.hu|blog\.banhalmi\.art/.test(u));
- if(JSON.stringify(evidence(e.external))!==JSON.stringify(evidence(entries[0].external)))errors.push(e.relative+': external evidence parity differs');
+ if(JSON.stringify(evidence(e.external).map(u=>youthFilmUrls.has(u)?'official-1956-youth-film-programme':u).sort())!==JSON.stringify(evidence(entries[0].external).map(u=>youthFilmUrls.has(u)?'official-1956-youth-film-programme':u).sort()))errors.push(e.relative+': external evidence parity differs');
 }
 if(errors.length){console.error(errors.join('\n'));process.exit(1)}
 console.log(`Human-first system passed: ${groups.size} translation groups; bounded headings, prose, external arrows, safe links and no artifact CSS regeneration.`);
