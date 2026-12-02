@@ -24,6 +24,7 @@ jobs:
     outputs:
       artifact_id: ${{ steps.upload.outputs.artifact-id }}
       tdm_sha: ${{ steps.prepare.outputs.tdm_sha }}
+      llms_sha: ${{ steps.prepare.outputs.llms_sha }}
     steps:
       - name: Check out verified source
         uses: actions/checkout@v7
@@ -66,6 +67,7 @@ jobs:
           # receive responsive candidates instead of oversized master files.
           node scripts/optimize-pages-artifact.mjs _site
           node scripts/restore-production-design-authority.mjs _site
+          echo "llms_sha=$(sha256sum _site/llms.txt | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
           rm -rf \
             _site/.github \
@@ -441,6 +443,8 @@ jobs:
 
       - name: Verify live machine entry points
         shell: bash
+        env:
+          EXPECTED_LLMS_SHA: ${{ needs.build.outputs.llms_sha }}
         run: |
           set -euo pipefail
           ua='Mozilla/5.0 (compatible; BANHALMI-Release-Audit/1.0)'
@@ -474,7 +478,18 @@ jobs:
           grep -Fq '<loc>https://www.banhalmi.art/' /tmp/art-sitemap.xml
           grep -Fq '<lastmod>' /tmp/art-sitemap.xml
 
-          curl -A "$ua" -H 'Cache-Control: no-cache' -fsSL --max-time 20 -o /tmp/art-llms.txt 'https://www.banhalmi.art/llms.txt'
+          test -n "$EXPECTED_LLMS_SHA"
+          for attempt in $(seq 1 12); do
+            if curl -A "$ua" -H 'Cache-Control: no-cache' -fsSL --max-time 20 -o /tmp/art-llms.txt 'https://www.banhalmi.art/llms.txt'; then
+              live_llms_sha="$(sha256sum /tmp/art-llms.txt | cut -d' ' -f1)"
+              if [ "$live_llms_sha" = "$EXPECTED_LLMS_SHA" ]; then break; fi
+            fi
+            if [ "$attempt" -eq 12 ]; then
+              echo '::error::Live llms.txt differs from the verified generated Pages artifact.'
+              exit 1
+            fi
+            sleep 10
+          done
           grep -Fq '# BANHALMI ART' /tmp/art-llms.txt
           grep -Fq '## Identity' /tmp/art-llms.txt
           grep -Fq '## Evidence' /tmp/art-llms.txt

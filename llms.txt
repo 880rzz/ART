@@ -45,6 +45,12 @@
 - [Curatorial context](https://www.banhalmi.art/curators.html): Source-aware curatorial interpretation.
 
 ## Evidence and interpretation
+- sorspire2026Jury: https://www.sorsgallery.com/sorspire
+- pannonHonoraryMemberProfile: https://fenykepeszkor.hu/egyesuleti-tag/banhalmi-norbert/
+- mfvszMemberProfileSince2026: https://mfvsz.com/hu/tagsag/uj-tagok/825
+- touchEverness2024OrganizerProfile: https://everness.hu/fesztival/programok/fellepok/banhalmi-norbert
+- announced1956YouthFilmProgrammeHungarian: https://culture.hu/hu/wien/hirek/70-jahre-ungarnaufstand-1956-2-2
+- announced1956YouthFilmProgrammeGerman: https://culture.hu/de/wien/beitrage/70-jahre-ungarnaufstand-1956-2
 - [Archive source map](https://www.banhalmi.art/archive-source-map.json): Evidence categories and provenance for the artistic archive.
 - [Image knowledge graph](https://www.banhalmi.art/data/image-knowledge-graph.jsonld): Verified image metadata and creator relationships.
 - [Canonical Person Wikidata](https://www.wikidata.org/wiki/Q56391118): External identity reference for Norbert Bánhalmi.
