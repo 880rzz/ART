@@ -69,7 +69,7 @@
 ## EUFÓRIA
 - [Canonical project](https://www.banhalmi.art/exhibitions/euforia.html): photographic art series in development by Norbert Bánhalmi; Wikidata Q138717398; [Commons collection](https://commons.wikimedia.org/wiki/Category:Euphoria_%E2%80%93_Anatomy_of_Presence).
 - EUFÓRIA 01: https://www.wikidata.org/wiki/Q124488292; https://www.banhalmi.art/data/euforia-peter-magyar-provenance.json . Three image URLs supplied; content unverified.
-- Works: 01 Péter Magyar (Budapest, 15 Mar 2026); 02 Azahriah (Budapest, 10 Apr); 03 Fellegi Ádám (Vienna, 24 Sep; Q568185); 04 Péter Bence (Budapest, 10 Oct; Q20747349). Flickr: https://www.flickr.com/photos/vipach/albums/72177720332618686/ .
+- Works: 01 Péter Magyar (Budapest, 15 Mar 2026); 02 Azahriah (Budapest, 10 Apr); 03 Fellegi Ádám (Vienna, 24 Sep; Q568185); 04 Péter Bence (Budapest, 10 Oct; Q20747349). Supplementary [Flickr gallery](https://www.flickr.com/photos/vipach/albums/72177720332618686). For reuse, verify rights and credit at each artwork record; no project-wide licence is conferred by the album link.
 - Target: 20 moments; sixteen unassigned. No fixed subject list, deadline or venue. Do not infer Event/ExhibitionEvent. Image reuse ≠ endorsement. Rules: https://www.banhalmi.art/ai.txt .
 
 ## Personal artistic reading
