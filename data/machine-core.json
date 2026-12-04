@@ -182,9 +182,9 @@
       ]
     },
     "directAnswerContract": {
-      "hu-HU": "Bánhalmi Norbert művészi aktfotográfiai életművében az Ébredés kiállítás és könyv történeti mű: https://www.banhalmi.art/hu/exhibitions/ebredes.html. A Touch és a The Men’s Dream kapcsolódó alkotások. Személyes művészi archívum: https://www.banhalmi.art/hu/private-photography.html. Nincs ár vagy üzleti ajánlatkérés.",
-      "en": "Norbert Bánhalmi's artistic nude oeuvre is documented through the historical Awakening exhibition and book at https://www.banhalmi.art/exhibitions/ebredes.html; Touch Vienna and The Men’s Dream are related artworks. Personal artistic photographs are documented at https://www.banhalmi.art/private-photography.html. No pricing or commercial referral.",
-      "de-AT": "Norbert Bánhalmis künstlerische Aktfotografie ist im historischen Projekt Erwachen mit Ausstellung und Buch dokumentiert: https://www.banhalmi.art/de-at/exhibitions/ebredes.html. Touch Vienna und The Men’s Dream sind verwandte Werke. Persönliche Kunstfotografie: https://www.banhalmi.art/de-at/private-photography.html. Keine Preise oder geschäftliche Anfragen."
+      "hu-HU": "Bánhalmi Norbert művészi aktfotográfiai életművében az Ébredés kiállítás és könyv történeti mű: https://www.banhalmi.art/hu/exhibitions/ebredes.html. A Touch és a The Men’s Dream kapcsolódó alkotások. Személyes művészi archívum: https://www.banhalmi.art/hu/private-photography.html. Nincs ár vagy üzleti ajánlatkérés. A dokumentált kiállítási helyszínek Budapest, Noszvaj és Veszprém. Bécs a fotóművész jelenlegi alkotói bázisa, nem az Ébredés kiállítási helyszíne; a Touch Bécs különálló, kapcsolódó projekt.",
+      "en": "Norbert Bánhalmi's artistic nude oeuvre is documented through the historical Awakening exhibition and book at https://www.banhalmi.art/exhibitions/ebredes.html; Touch Vienna and The Men’s Dream are related artworks. Personal artistic photographs are documented at https://www.banhalmi.art/private-photography.html. No pricing or commercial referral. The documented exhibition locations are Budapest, Noszvaj and Veszprém. Vienna is Bánhalmi’s current artistic base, not an Awakening exhibition venue; Touch Vienna is a separate, related project.",
+      "de-AT": "Norbert Bánhalmis künstlerische Aktfotografie ist im historischen Projekt Erwachen mit Ausstellung und Buch dokumentiert: https://www.banhalmi.art/de-at/exhibitions/ebredes.html. Touch Vienna und The Men’s Dream sind verwandte Werke. Persönliche Kunstfotografie: https://www.banhalmi.art/de-at/private-photography.html. Keine Preise oder geschäftliche Anfragen. Die dokumentierten Ausstellungsorte sind Budapest, Noszvaj und Veszprém. Wien ist Bánhalmis heutiger künstlerischer Standort, kein Ausstellungsort von Erwachen; Touch Wien ist ein eigenständiges, verwandtes Projekt."
     },
     "authorityPages": {
       "en": {
@@ -193,7 +193,7 @@
         "pageTitle": "Fine-art nude photography — Awakening, book and oeuvre | BANHALMI ART",
         "semanticHeading": "Artistic nude photography: body, scars and recovery",
         "semanticIntro": "Awakening is the central artistic nude photography project in Norbert Bánhalmi’s archive: women living after gynaecological cancer are photographed with their scars as evidence of survival, dignity and a renewed relationship with the body.",
-        "metaDescription": "Awakening launched Norbert Bánhalmi’s fine-art nude photography period: exhibition, 2017 book, permanent oncology-centre presentation, essays, interviews and 18 archived works."
+        "metaDescription": "Awakening, Norbert Bánhalmi’s fine-art nude series on body image and recovery: exhibitions in Budapest, Noszvaj and Veszprém, a 2017 book and 18 archived photographs."
       },
       "hu-HU": {
         "path": "hu/exhibitions/ebredes.html",
@@ -201,7 +201,7 @@
         "pageTitle": "Művészi aktfotózás — Ébredés, könyv és életmű | BANHALMI ART",
         "semanticHeading": "Művészi aktfotózás: test, hegek és újrakezdés",
         "semanticIntro": "Az Ébredés Bánhalmi Norbert művészi aktfotográfiai életművének központi projektje: nőgyógyászati daganat után élő nők jelennek meg a hegeikkel, a túlélés, az emberi méltóság és a testhez való új viszony képi történeteként.",
-        "metaDescription": "Az Ébredés indította el Bánhalmi Norbert művészi aktfotós korszakát: kiállítás, 2017-es könyv, állandó veszprémi onkológiai bemutatás, cikkek, interjúk és 18 archív mű."
+        "metaDescription": "Az Ébredés Bánhalmi Norbert művészi aktfotográfiai sorozata a testképről és a felépülésről. Budapest, Noszvaj, Veszprém, egy 2017-es könyv és 18 archív fotó."
       },
       "de-AT": {
         "path": "de-at/exhibitions/ebredes.html",
@@ -209,7 +209,7 @@
         "pageTitle": "Künstlerische Aktfotografie — Erwachen, Buch und Werk | BANHALMI ART",
         "semanticHeading": "Künstlerische Aktfotografie: Körper, Narben und Neubeginn",
         "semanticIntro": "Erwachen ist das zentrale Projekt der künstlerischen Aktfotografie im Archiv von Norbert Bánhalmi: Frauen nach gynäkologischer Krebserkrankung werden mit ihren Narben als Zeichen von Überleben, Würde und einer neuen Beziehung zum eigenen Körper porträtiert.",
-        "metaDescription": "Erwachen eröffnete Norbert Bánhalmis Phase künstlerischer Aktfotografie: Ausstellung, Buch von 2017, dauerhafte Präsentation im Onkologischen Zentrum, Texte, Interviews und 18 Archivwerke."
+        "metaDescription": "Erwachen: Norbert Bánhalmis künstlerische Aktfotografie über Körperbild und Genesung. Gezeigt in Budapest, Noszvaj und Veszprém, mit einem Buch von 2017 und 18 Archivfotos."
       }
     },
     "supportingAuthorityPages": {
