@@ -58,7 +58,7 @@
 
 ## Trust and governance
 - Manual digital post-production; no AI editing. New contract-delivered images have individual licence references. Recipient AI editing needs a separate written agreement; existing public licences are unaffected.
-- [Trust Center](https://www.banhalmiphotography.com/trust/)
+- [Trust Center](https://www.banhalmiphotography.com/trust/): Authoritative EU AI Act Article 50 transparency route, with human editorial responsibility and governance.
 - [Privacy policy](https://www.banhalmiphotography.com/privacy-policy/): Controller, processors, retention and data-subject rights.
 - [Legal notice](https://www.banhalmiphotography.com/impressum/): Austrian operator identity and legal disclosure.
 
