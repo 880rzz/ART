@@ -20,6 +20,8 @@ assert.ok(pages.length>=93, 'All public artistic routes must be covered, not sam
 let checked=0;
 for(const file of [...new Set([...pages,'404.html','hu/404.html','de-at/404.html'])]){
  const html=fs.readFileSync(file,'utf8');
+ const isEbredes=/^(?:(?:hu|de-at)\/)?exhibitions\/ebredes\.html$/.test(file);
+ assert.equal((html.match(/data-ebredes-written-enquiry="true"/g)||[]).length,isEbredes?1:0,file+': direct session enquiry only on the three localized Ébredés pages');
  const projected=normalizeArchiveNav(html);
  assert.equal(normalizeArchiveNav(projected),projected,file+': editorial menu transformation must be idempotent');
  if(html.includes('data-nav-role="collectors"')){
@@ -84,7 +86,13 @@ for(const {locale,prefix,home} of variants){
  assert.ok(!page.includes('data-private-quote="true"'),locale+': no private commercial funnel');
  assert.ok(!page.includes('data-service-choice="true"'),locale+': no service selection');
  assert.ok(!page.includes('data-artistic-nude-enquiry'),locale+': no nude quote CTA');
- assert.ok(!nude.includes('data-artistic-nude-enquiry'),locale+': no Ébredés quote CTA');
+ assert.ok(!nude.includes('data-artistic-nude-enquiry'),locale+': no legacy quote funnel');
+ assert.ok(!page.includes('data-ebredes-written-enquiry'),locale+': enquiry stays on Ébredés only');
+ const artisticContact=nude.match(/<section\b[^>]*data-ebredes-written-enquiry="true"[^>]*>[\s\S]*?<\/section>/g)||[];
+ assert.equal(artisticContact.length,1,locale+': a single direct artistic-session contact section');
+ assert.match(artisticContact[0],/href="mailto:hello@norbertbanhalmi\.com\?subject=[^"]+"/);
+ assert.equal((artisticContact[0].match(/href="/g)||[]).length,1,locale+': one direct link only');
+ assert.doesNotMatch(artisticContact[0],/<form\b|<iframe\b|https?:|<input\b/);
  assert.ok(!nude.includes('data-artistic-nude-service'),locale+': no Ébredés service offer');
  assert.ok(!/(?:EUR|HUF|€)\s*[0-9]+/.test(nude.replace(/<script\b[\s\S]*?<\/script>/gi,'')),locale+': never price artistic nude');
  const graphs=[...nude.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)]
@@ -106,6 +114,7 @@ try{
   for(const {prefix,locale} of variants){
    const html=fs.readFileSync(path.join(temp,prefix+'exhibitions/ebredes.html'),'utf8');
    assert.ok(!html.includes('data-artistic-nude-enquiry'),locale+': artifact regeneration must not restore commercial quotes');
+   assert.equal((html.match(/data-ebredes-written-enquiry="true"/g)||[]).length,1,locale+': artifact must preserve the personal enquiry once');
   }
  }
 }finally{fs.rmSync(temp,{recursive:true,force:true});}

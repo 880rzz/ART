@@ -7907,4 +7907,23 @@ body.apple-archive footer .fineprint .footer-imprint-editorial .footer-link-divi
 }
 /* ART-FOOTER-EDITORIAL-LEGAL-PAIR-20261119:END */
 
+/* Local to Ébredés. Preserve the proportions and the full frame of each work. */
+.ebredes-jumps { display:flex; flex-wrap:wrap; gap:.55rem 1.2rem; margin-block-start:1rem; }
+.ebredes-jumps a { display:inline-flex; align-items:center; min-block-size:44px; }
+.ebredes-references, .ebredes-session { scroll-margin-block-start:7rem; }
+.ebredes-reference-lead { max-inline-size:65ch; }
+.ebredes-reference-grid { list-style:none; margin:0 0 2.5rem; padding:0; display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(1rem, 3vw, 2rem); }
+.ebredes-reference-grid[hidden] { display:none; }
+body.apple-archive .ebredes-age-gate .ebredes-age-toggle { min-block-size:44px; margin-block-end:1rem; padding:.55rem .95rem; border:1px solid #f5f1eb; border-radius:.35rem; background:#f5f1eb; color:#202530; font:inherit; font-weight:650; cursor:pointer; }
+body.apple-archive .ebredes-age-gate .ebredes-age-toggle:hover { background-color:#eadbc4; border-color:#eadbc4; color:#202530; }
+body.apple-archive .ebredes-age-gate .ebredes-age-toggle:focus-visible { outline:2px solid #f5f1eb; outline-offset:3px; }
+.ebredes-reference-grid li { min-inline-size:0; }
+.ebredes-reference-grid figure { margin:0; }
+.ebredes-reference-grid a { display:block; }
+.ebredes-reference-grid img { display:block; inline-size:100%; block-size:auto; aspect-ratio:3/2; object-fit:contain; object-position:center bottom; }
+.ebredes-reference-grid figcaption { margin-top:.4rem; font-size:.875rem; line-height:1.45; }
+.ebredes-session { border-block:1px solid var(--bn-rule, currentColor); padding-block:clamp(1.25rem,4vw,2.5rem); margin-block:clamp(2rem,4vw,3rem); }
+@media (min-width:40rem) { .ebredes-reference-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (min-width:60rem) { .ebredes-reference-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
 /* APPLE-RESPONSIVE-CONTRACT-V1:END */
