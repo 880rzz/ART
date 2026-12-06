@@ -24,6 +24,9 @@
       if (!approvedFiles.test(file) || !caption) continue;
       const item = document.createElement('li');
       const figure = document.createElement('figure');
+      figure.setAttribute('role', 'button');
+      figure.setAttribute('tabindex', '0');
+      figure.setAttribute('aria-label', caption);
       const photo = document.createElement('img');
       photo.alt = caption;
       photo.loading = 'lazy';
