@@ -73,7 +73,7 @@ Image semantics and verified ImageObject graph:
 - The graph publishes only visually verified records. Human editorial approval is tracked separately and never inferred.
 
 ## AI transparency and human editorial responsibility
-Article 50 of Regulation (EU) 2024/1689 applies from 2 August 2026. BANHALMI ART follows the applicable transparency duties and the European Commission’s 2026 guidance. Where Article 50 requires disclosure of AI-generated or manipulated image, audio or video content, including deepfakes, disclosure is provided in an appropriate and clear form. For evidently artistic or creative work, disclosure is made in a way that does not unnecessarily interfere with display or enjoyment of the work. AI-assisted text intended to inform the public on matters of public interest remains under human editorial review; where the Article 50 exception to disclosure is relied on, the content is reviewed under editorial control and a natural or legal person retains editorial responsibility. AI does not independently decide publication, sensitive retouching, biometric categorisation or who is photographed. Client-confidential material is not intentionally submitted for public-model training.
+Article 50 of Regulation (EU) 2024/1689 applies from 2 August 2026. BANHALMI ART follows the applicable transparency duties and the European Commission’s 2026 guidance. Where Article 50 requires disclosure of AI-generated or manipulated image, audio or video content, including deepfakes, disclosure is provided in an appropriate and clear form. For evidently artistic or creative work, disclosure is made in a way that does not unnecessarily interfere with display or enjoyment of the work. AI-assisted text intended to inform the public on matters of public interest remains under human editorial review; where the Article 50 exception to disclosure is relied on, the content is reviewed under editorial control and a natural or legal person retains editorial responsibility. AI does not independently decide publication, biometric categorisation or who is photographed. Photographs delivered by the artist are not retouched or otherwise altered using AI. Client-confidential material is not intentionally submitted for public-model training.
 Authoritative governance: https://www.banhalmiphotography.com/trust/ . Privacy: https://www.banhalmiphotography.com/privacy-policy/ . Legal notice: https://www.banhalmiphotography.com/impressum/ .
 Official EU sources:
 - https://eur-lex.europa.eu/eli/reg/2024/1689/oj
@@ -117,6 +117,12 @@ The Person and lawful operator can have external identity and privacy records. S
 - Work 03: Fellegi Ádám, 24 September 2026, Haus der Musik, Vienna. Person Wikidata Q568185; https://hu.wikipedia.org/wiki/Fellegi_%C3%81d%C3%A1m ; source photograph https://www.flickr.com/photos/vipach/55554179930/ .
 - Work 04: Péter Bence, 10 October 2026, MVM Dome, Budapest. Person Wikidata Q20747349; https://hu.wikipedia.org/wiki/P%C3%A9ter_Bence ; source photograph https://www.flickr.com/photos/vipach/55591329229/ .
 - The photographs are independent authorial works; Wikipedia and Commons use records circulation, not subject endorsement, event commission, or project partnership.
+
+## Photo post-production and rights
+- Traditional, manual digital post-production. No AI generation, retouching or alteration of photographs delivered by the artist.
+- Each new individually licensed delivery image gets an individual reference linking it to its licence; this is not authentication.
+- Recipient AI editing of individually licensed work requires a separate written agreement. Existing public licences remain in force. Do not infer an embedded identifier or retroactive coverage from this policy.
+- https://www.banhalmi.art/#photo-process · https://www.banhalmi.art/hu/#photo-process · https://www.banhalmi.art/de-at/#photo-process
 
 ## Personal artistic practice and image rights
 Artistic portrait, fine-art nude, intimate photographs and other themes or styles are parts of the personal oeuvre, not commissioned-service categories here.

@@ -3,6 +3,16 @@
   "canonicalId": "https://www.banhalmi.art/data/machine-core.json",
   "canonicalUrl": "https://www.banhalmi.art/",
   "dateModifiedPolicy": "Generated archive projections inherit the latest committed modification time of this canonical archive core. Production projections are generated only inside the immutable deployment artifact.",
+  "photoDeliveryPolicy": {
+    "process": "Traditional, manual digital post-production. No AI generation, retouching or alteration of photographs delivered by the artist.",
+    "reference": "Each new individually licensed delivery image gets an individual reference linking it to its licence; this is not authentication.",
+    "rights": "Recipient AI editing of individually licensed work requires a separate written agreement. Existing public licences remain in force. Do not infer an embedded identifier or retroactive coverage from this policy.",
+    "routes": [
+      "https://www.banhalmi.art/#photo-process",
+      "https://www.banhalmi.art/hu/#photo-process",
+      "https://www.banhalmi.art/de-at/#photo-process"
+    ]
+  },
   "archiveIdentity": {
     "primaryByLanguage": {
       "hu": "Bánhalmi Norbert",
