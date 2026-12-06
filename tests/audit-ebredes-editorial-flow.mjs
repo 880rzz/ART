@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import vm from 'node:vm';
 const pages=['exhibitions/ebredes.html','hu/exhibitions/ebredes.html','de-at/exhibitions/ebredes.html'];
 const authority=JSON.parse(fs.readFileSync('data/machine-core.json','utf8')).artisticIntentProjection.authorityPages;
 for(const path of pages){
@@ -10,14 +9,15 @@ for(const path of pages){
  let position=-1;
  for(const marker of order){const at=main.indexOf(marker);assert.ok(at>position,path+': wrong visual reading order or missing '+marker);position=at;assert.equal(main.split(marker).length-1,1,path+': duplicate '+marker)}
  const gallery=main.match(/<section\b[^>]*id="akt-referenciak"[^>]*>([\s\S]*?)<\/section>/)[1];
- const refs=[...gallery.matchAll(/data-ebredes-src="([^"]+)"/g)].map(m=>m[1]);
+ const figures=[...gallery.matchAll(/<figure role="button" tabindex="0" aria-label="([^"]+)"><img src="(https:\/\/www\.banhalmiphotography\.com[^"]+)" alt="([^"]+)" loading="lazy" decoding="async" referrerpolicy="no-referrer" crossorigin="anonymous"><figcaption>([^<]+)<\/figcaption><\/figure>/g)];
+ const refs=figures.map(x=>new URL(x[2]).pathname);
+ assert.equal(figures.length,16,path+': 16 public reference works with accessible thumbnails');
+ assert.ok(figures.every(x=>x[1]===x[3]&&x[3]===x[4]));
+ assert.match(gallery,/<ul class="collage ebredes-reference-grid" id="ebredes-adult-works" aria-labelledby="ebredes-references-title">/);
+ assert.doesNotMatch(gallery,/<button\b|<template\b|<(?:ul|div)[^>]+ hidden|<noscript\b/);
+ assert.doesNotMatch(html,/data-ebredes-reveal|ebredes-adult-gallery\.js/);
+ assert.match(html,/<meta name="rating" content="adult">/);
  assert.deepEqual(refs,["/assets/img/fine-art/archive-extended/banhalmi-art-archive-07-low-key-body-study.webp","/assets/img/fine-art/archive-extended/banhalmi-art-archive-09-tattooed-body-detail.webp","/assets/img/fine-art/archive-extended/banhalmi-art-archive-19-monochrome-intimate-portrait.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-02-vertical-deep.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-05-horizontal-light.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-07-vertical-deep.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-09-vertical-deep.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-11-vertical-balanced.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-13-vertical-deep.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-14-vertical-deep.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-16-vertical-deep.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-17-horizontal-balanced.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-19-vertical-balanced.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-20-vertical-deep.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-21-vertical-deep.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-22-vertical-deep.webp"],path+': exact BANHALMI 18+ source order');
- assert.match(gallery,/<template data-ebredes-works>/);
- assert.doesNotMatch(gallery,/<img\b|\bhref="[^"]+\.webp|\ssrc="/,path+': no gated image requests or direct links in source HTML');
- assert.match(gallery,/<button[^>]+data-ebredes-reveal hidden[^>]+aria-expanded="false"/);
- assert.match(gallery,/<button[^>]+class="btn gal-more-btn ebredes-age-toggle"/);
- assert.match(gallery,/<ul class="collage ebredes-reference-grid"[^>]+id="ebredes-adult-works" hidden/);
- assert.match(html,/src="\/assets\/js\/ebredes-adult-gallery\.js(?:\?[^"]+)?"/);
  assert.match(main,/href="#akt-referenciak"/);
  assert.match(main,/href="#artistic-nude-enquiry"/);
  const geo=[...main.matchAll(/<p id="ebredes-geography">([^<]+)<\/p>/g)];
@@ -30,7 +30,20 @@ for(const path of pages){
  assert.doesNotMatch(facts,/Vienna|Bécs|Wien/);
  const intent=Object.values(authority).find(x=>x.path===path);
  const schema=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
- const page=schema.find(x=>x['@type']==='WebPage');
+ const refGallery=schema.find(x=>x['@type']==='ImageGallery');
+ assert.equal(refGallery.isFamilyFriendly,false);
+ assert.equal(refGallery.associatedMedia.length,figures.length);
+ for (const [i, record] of refGallery.associatedMedia.entries()){
+  assert.equal(record.contentUrl,figures[i][2]);
+  assert.equal(record['@id'],record.contentUrl+'#image');
+  assert.equal(record.creator['@id'],'https://www.banhalmi.art/#about');
+  assert.equal(record.copyrightHolder['@id'],record.creator['@id']);
+  assert.match(record.copyrightNotice,/All rights reserved\.$/);
+  assert.equal(record.license,'https://www.banhalmiphotography.com/terms-conditions/');
+  assert.equal(record.acquireLicensePage,'https://www.banhalmiphotography.com/requestaquote/');
+  assert.equal(record.isFamilyFriendly,false);
+ }
+  const page=schema.find(x=>x['@type']==='WebPage');
  assert.equal(page.name,intent.pageTitle,path+': source and production page titles diverge');
  assert.equal(page.description,intent.metaDescription,path+': source and production archive descriptions diverge');
  const imgs=[...main.matchAll(/<img\b[^>]*src="\/assets\/img\/exhibitions\/ebredes\/ebredes-\d+\.webp"[^>]*>/g)];
@@ -43,30 +56,4 @@ for(const path of pages){
 }
 console.log('Ébredés 3-language archival reading order, 18 original images, authority boundary PASS');
 
-const gateScript=fs.readFileSync('assets/js/ebredes-adult-gallery.js','utf8');
-const writes=[];
-const node=tag=>({tag,children:[],dataset:{},append(...nodes){this.children.push(...nodes)},replaceChildren(){this.children=[]},setAttribute(key,value){this[key]=value},set src(value){writes.push([value,this.loading,this.referrerPolicy,this.crossOrigin])}});
-const button=Object.assign(node('button'),{hidden:true,textContent:'Show',dataset:{hideLabel:'Hide'},addEventListener(name,fn){assert.equal(name,'click');this.click=fn}});
-const target=Object.assign(node('ul'),{hidden:true});
-const template={content:{querySelectorAll:()=>[
-{dataset:{ebredesSrc:'/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-02-vertical-deep.webp',ebredesCaption:'Caption'}},
-{dataset:{ebredesSrc:'https://example.com/image.webp',ebredesCaption:'Must not load'}}]}};
-const owner={querySelector:s=>s==='[data-ebredes-reveal]'?button:s==='#ebredes-adult-works'?target:template};
-vm.runInNewContext(gateScript,{document:{querySelector:()=>owner,createElement:node,createDocumentFragment:()=>node('fragment')}});
-assert.equal(button.hidden,false);
-assert.equal(target.hidden,true);
-assert.deepEqual(writes,[],'no image requests prior to confirmation');
-button.click();
-assert.equal(target.hidden,false);
-const plate=target.children[0].children[0].children[0];
-assert.equal(plate.role,'button');
-assert.equal(plate.tabindex,'0');
-assert.equal(plate['aria-label'],'Caption');
-assert.equal(button['aria-expanded'],'true');
-assert.equal(writes.length,1,'only allowlisted source image paths');
-assert.deepEqual(writes[0],['https://www.banhalmiphotography.com/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-02-vertical-deep.webp','lazy','no-referrer','anonymous']);
-button.click();
-assert.equal(target.hidden,true);
-assert.equal(button['aria-expanded'],'false');
-assert.deepEqual(target.children,[]);
-console.log('Ébredés 18+ click-to-reveal, anonymous image load and hide contract PASS');
+console.log('Ébredés no-gate markup, localized captions and 16 evidence-matched licensing records PASS');
