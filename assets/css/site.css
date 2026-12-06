@@ -7912,24 +7912,19 @@ body.apple-archive footer .fineprint .footer-imprint-editorial .footer-link-divi
 .ebredes-jumps a { display:inline-flex; align-items:center; min-block-size:44px; }
 .ebredes-references, .ebredes-session { scroll-margin-block-start:7rem; }
 .ebredes-reference-lead { max-inline-size:65ch; }
-body.apple-archive .ebredes-age-gate .ebredes-age-toggle {
-  min-block-size:44px;
-  max-inline-size:100%;
-  margin:0;
-  background:transparent;
-  color:var(--gold);
-}
-body.apple-archive .ebredes-age-gate .ebredes-age-toggle:hover { background:rgba(183,156,68,.12); }
-body.apple-archive .ebredes-age-gate .ebredes-age-toggle:focus-visible,
 .ebredes-reference-grid figure:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
 body.apple-archive .collage.ebredes-reference-grid {
   list-style:none;
   padding:0;
   margin-block:clamp(1.25rem,3vw,2rem) 2.5rem;
 }
-body.apple-archive .collage.ebredes-reference-grid:not(#galwrap)[hidden] { display:none; }
 .ebredes-reference-grid > li { break-inside:avoid; -webkit-column-break-inside:avoid; min-inline-size:0; }
 .ebredes-reference-grid figcaption { margin-top:.4rem; font-size:.875rem; line-height:1.45; }
 .ebredes-session { border-block:1px solid var(--bn-rule, currentColor); padding-block:clamp(1.25rem,4vw,2.5rem); margin-block:clamp(2rem,4vw,3rem); }
+
+/* The folded note already sits inside the disclosure gutter. Avoid double inset. */
+@media(max-width:480px){
+  body.apple-archive main .ebredes-disclosure--later .note { padding-inline:.75rem; }
+}
 
 /* APPLE-RESPONSIVE-CONTRACT-V1:END */
