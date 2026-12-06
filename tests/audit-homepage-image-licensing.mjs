@@ -84,9 +84,9 @@ const sharedIdentityChecks = [
   {
     path: 'index.html',
     id: 'https://www.banhalmi.art/#about#portrait',
-    contentUrlIncludes: 'Norbert-Banhalmi-self-portrait.jpg',
-    license: 'https://www.banhalmi.art/#copyright',
-    acquireIncludes: 'https://www.banhalmi.art/#contact'
+    contentUrlIncludes: 'https://upload.wikimedia.org/wikipedia/commons/e/e3/Norbert-Banhalmi-self-portrait.jpg',
+    license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    acquireIncludes: 'https://commons.wikimedia.org/wiki/File:Norbert-Banhalmi-self-portrait.jpg'
   }
 ];
 
@@ -122,7 +122,7 @@ for (const check of sharedIdentityChecks) {
   if (image.license !== check.license) {
     errors.push(`${check.path}: ${check.id} non-canonical license`);
   }
-  if (!isArtLicensingContact(image.acquireLicensePage)) {
+  if (image.acquireLicensePage !== check.acquireIncludes) {
     errors.push(`${check.path}: ${check.id} non-canonical acquireLicensePage`);
   }
 }

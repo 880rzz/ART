@@ -27,6 +27,12 @@
       "purpose": "official-monogram"
     },
     {
+      "filePage": "https://commons.wikimedia.org/wiki/File:Norbert-Banhalmi-self-portrait.jpg",
+      "contentUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Norbert-Banhalmi-self-portrait.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "purpose": "artist-self-portrait"
+    },
+    {
       "filePage": "https://commons.wikimedia.org/wiki/File:Peter-Magyar-portrait-2026.jpg",
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
       "purpose": "euforia-work-peter"
