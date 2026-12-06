@@ -10,9 +10,9 @@ const sitemap = fs.readFileSync('image-sitemap.xml', 'utf8');
 const canonical = fs.readFileSync('sitemap.xml', 'utf8');
 const robots = fs.readFileSync('robots.txt', 'utf8');
 const pages = [
-  ['exhibitions/ebredes.html', 18],
-  ['hu/exhibitions/ebredes.html', 18],
-  ['de-at/exhibitions/ebredes.html', 18],
+  ['exhibitions/ebredes.html', 34],
+  ['hu/exhibitions/ebredes.html', 34],
+  ['de-at/exhibitions/ebredes.html', 34],
   ['', 19],
   ['hu/', 132],
   ['de-at/', 19],
@@ -49,9 +49,14 @@ for (const [route, expected] of pages) {
   const localHTML = route.endsWith('/') || !route ? route + 'index.html' : route;
   const images = imageObjects(fs.readFileSync(localHTML, 'utf8'));
   for (const url of urls) {
-    assert.ok(url.startsWith(origin + '/assets/img/'), page + ': non-canonical image URL: ' + url);
-    const asset = path.join('assets/img', url.slice((origin + '/assets/img/').length));
-    assert.ok(fs.existsSync(asset), page + ': sitemap image asset missing: ' + asset);
+    if (url.startsWith(origin + '/assets/img/')) {
+      const asset = path.join('assets/img', url.slice((origin + '/assets/img/').length));
+      assert.ok(fs.existsSync(asset), page + ': sitemap image asset missing: ' + asset);
+    } else {
+      assert.ok(route.endsWith('exhibitions/ebredes.html'), 'cross-domain images restricted to Ébredés');
+      assert.match(url, /^https:\/\/www\.banhalmiphotography\.com\/assets\/img\/fine-art\/(?:archive-extended\/banhalmi-art-archive-|service-gallery\/banhalmi-fine-art-study-)\d{2}-[a-z0-9-]+\.webp$/);
+      assert.ok(fs.readFileSync(localHTML,'utf8').includes('src="'+url+'"'), 'cross-domain photo must be present in page HTML');
+    }
     const schema = images.find(image => image.contentUrl === url);
     assert.ok(schema, page + ': ImageObject not found for ' + url);
     for (const key of ['license', 'acquireLicensePage']) {
@@ -62,5 +67,5 @@ for (const [route, expected] of pages) {
   }
   count += urls.length;
 }
-assert.equal(count, 224, 'expected precisely 224 documented image/page associations');
-console.log('ART image sitemap rights PASS: 224 associations, six localized landing pages, 93 unchanged canonical URLs.');
+assert.equal(count, 272, 'expected precisely 272 documented image/page associations');
+console.log('ART image sitemap rights PASS: 272 associations, six localized landing pages, 93 unchanged canonical URLs.');
