@@ -7,7 +7,10 @@ const browser=await chromium.launch();const failures=[];let states=0;
 for(const width of widths){
  const page=await browser.newPage({viewport:{width,height:844}});
  for(const route of routes){
-  await page.goto(base+route);await page.locator('.burger').first().click();
+  await page.goto(base+route);
+  const decline=page.locator('#consent .c-no');
+  if(await decline.isVisible())await decline.click();
+  await page.locator('.burger').first().click();
   await page.waitForFunction(()=>document.querySelector('main').inert);
   const issues=await page.evaluate(()=>{
    const issues=[];const menu=document.querySelector('#menu'),nav=document.querySelector('body>nav');
