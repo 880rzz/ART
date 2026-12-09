@@ -7,7 +7,10 @@ const browser=await chromium.launch();const failures=[];let states=0;
 for(const width of widths){
  const page=await browser.newPage({viewport:{width,height:844}});
  for(const route of routes){
-  await page.goto(base+route);await page.locator('.burger').first().click();
+  await page.goto(base+route);
+  const decline=page.locator('#consent .c-no');
+  if(await decline.isVisible())await decline.click();
+  await page.locator('.burger').first().click();
   await page.waitForFunction(()=>document.querySelector('main').inert);
   const issues=await page.evaluate(()=>{
    const issues=[];const menu=document.querySelector('#menu'),nav=document.querySelector('body>nav');
@@ -56,19 +59,28 @@ for(const width of widths){
   const retired=await page.locator('.banhalmi-contact-dock, .banhalmi-contact-trigger, .banhalmi-contact-panel').count();
   if(retired)issues.push('Retired commercial floating Contact dock exists on ART');
   const artisticEmail=page.locator('footer a[href="mailto:hello@norbertbanhalmi.com"]');
-   // A copyright-licensing link may use the same address with a subject.
-   const licenceMail=page.locator('footer a[href^="mailto:hello@norbertbanhalmi.com?subject=Artwork%20enquiry"]');
-   if(await licenceMail.count()>1)issues.push('Duplicate image licensing contact in footer');
-   if(await licenceMail.count()===1&&!(await licenceMail.first().isVisible()))issues.push('Image licensing contact hidden');
+  const licenceMail=page.locator('footer a[href^="mailto:hello@norbertbanhalmi.com?subject=Artwork%20enquiry"]');
+  if(await licenceMail.count()>1)issues.push('Duplicate image licensing contact in footer');
   if(await artisticEmail.count()!==1){
-    issues.push('Footer must expose exactly one discreet art/licensing email link');
-  }else{
-    await artisticEmail.scrollIntoViewIfNeeded();
-    if(!(await artisticEmail.isVisible()))issues.push('Footer art/licensing email is not visible');
-    await artisticEmail.focus();
-    if(!(await artisticEmail.evaluate(el=>document.activeElement===el)))issues.push('Footer art/licensing email is not keyboard focusable');
-    const href=await artisticEmail.getAttribute('href');
-    if(/request.quote|booking|package|corporate|executive/i.test(href||''))issues.push('Footer art email became commercial lead generation');
+    issues.push('Footer must provide exactly one discreet art/licensing email link');
+  }
+  for(const [name, links, input] of [['artistic email',artisticEmail,'keyboard'], ['image licensing',licenceMail,'pointer']]) {
+    if(await links.count()!==1)continue;
+    const link=links.first();
+    if(await link.isVisible())issues.push('Footer '+name+' was visible before disclosure');
+    const id=await link.getAttribute('id');
+    const reveal=page.locator(`footer button[data-art-contact-reveal][aria-controls="${id}"]`);
+    if(await reveal.count()!==1 || !(await reveal.isVisible())){
+      issues.push('Footer '+name+' is missing an available disclosure control');continue;
+    }
+    const label=await reveal.innerText();
+    if(!label.trim() || /@/.test(label))issues.push('Footer '+name+' disclosure label leaks an address');
+    await reveal.scrollIntoViewIfNeeded();
+    if(input==='keyboard')await reveal.press('Enter');
+    else await reveal.click();
+    if(!(await link.isVisible()))issues.push('Footer '+name+' did not reveal the email');
+    if(!(await link.evaluate(el=>document.activeElement===el)))issues.push('Revealed '+name+' did not receive focus');
+    if(/request.quote|booking|package|corporate|executive/i.test(await link.getAttribute('href')||''))issues.push('Footer art email became commercial lead generation');
   }
   const legalPaths=route.startsWith('/hu/')
      ? [['Impresszum','/hu/impresszum/'],['Adatvédelem','/hu/adatvedelem/']]
