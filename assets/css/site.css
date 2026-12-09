@@ -7942,6 +7942,13 @@ body.apple-archive button.art-contact-reveal:not(.btn) {
   text-underline-offset:.2em;
   cursor:pointer;
 }
+/* Legal-row separator text is intentionally 0px, so inherit family but not size. */
+body.apple-archive footer .fineprint button.art-contact-reveal {
+  flex:0 0 auto;
+  font-size:.9rem;
+  line-height:1.4;
+  color:var(--art-gold);
+}
 body.apple-archive button.art-contact-reveal:focus-visible,
 body.apple-archive a[data-art-contact-value]:focus-visible {
   outline:2px solid currentColor;
