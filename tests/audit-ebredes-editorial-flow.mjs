@@ -5,7 +5,7 @@ const authority=JSON.parse(fs.readFileSync('data/machine-core.json','utf8')).art
 for(const path of pages){
  const html=fs.readFileSync(path,'utf8');
  const main=html.split('<main')[1]?.split('</main>')[0]||'';
- const order=['data-archive-facts="true"','id="ebredes-book-context-title"','id="galwrap"','id="ebredes-film-title"','id="nude-authority-title"','id="akt-referenciak"','id="artistic-nude-enquiry"','id="record-depth-title"','id="project-evidence-title"','id="next-chapter-title"','id="ebredes-editorial-context-title"'];
+ const order=['data-archive-facts="true"','id="ebredes-book-context-title"','id="galwrap"','id="ebredes-film-title"','id="nude-authority-title"','id="akt-referenciak"','id="record-depth-title"','id="project-evidence-title"','id="next-chapter-title"','id="ebredes-editorial-context-title"'];
  let position=-1;
  for(const marker of order){const at=main.indexOf(marker);assert.ok(at>position,path+': wrong visual reading order or missing '+marker);position=at;assert.equal(main.split(marker).length-1,1,path+': duplicate '+marker)}
  const gallery=main.match(/<section\b[^>]*id="akt-referenciak"[^>]*>([\s\S]*?)<\/section>/)[1];
@@ -19,15 +19,14 @@ for(const path of pages){
  assert.match(html,/<meta name="rating" content="adult">/);
  assert.deepEqual(refs,["/assets/img/fine-art/archive-extended/banhalmi-art-archive-07-low-key-body-study.webp","/assets/img/fine-art/archive-extended/banhalmi-art-archive-09-tattooed-body-detail.webp","/assets/img/fine-art/archive-extended/banhalmi-art-archive-19-monochrome-intimate-portrait.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-02-vertical-deep.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-05-horizontal-light.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-07-vertical-deep.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-09-vertical-deep.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-11-vertical-balanced.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-13-vertical-deep.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-14-vertical-deep.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-16-vertical-deep.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-17-horizontal-balanced.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-19-vertical-balanced.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-20-vertical-deep.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-21-vertical-deep.webp","/assets/img/fine-art/service-gallery/banhalmi-fine-art-study-22-vertical-deep.webp"],path+': exact BANHALMI 18+ source order');
  assert.match(main,/href="#akt-referenciak"/);
- assert.match(main,/href="#artistic-nude-enquiry"/);
- const keys=['book','films','press','artist','enquiry','later','editorial'];
+ assert.doesNotMatch(html,/artistic-nude-enquiry|ebredes-disclosure--enquiry|data-ebredes-written-enquiry/);
+ const keys=['book','films','press','artist','later','editorial'];
  const details=[...main.matchAll(/<details class="record-supporting ebredes-disclosure--([a-z]+)">\s*<summary><span>([^<]+)<\/span><\/summary>([\s\S]*?)<\/details>/g)];
  assert.deepEqual(details.map(m=>m[1]),keys,path+': supporting panels are present and closed by default');
  const inside=Object.fromEntries(details.map(m=>[m[1],m[3]]));
  assert.match(inside.films,/id="ebredes-film-title"/);
  assert.match(inside.films,/youtu\.be\/npJ6YeYxQ64/);
  assert.match(inside.press,/<a href="https:\/\//);
- assert.match(inside.enquiry,/id="artistic-nude-enquiry"/);
  assert.ok(details.every(m=>!m[3].includes('id="galwrap"')&&!m[3].includes('id="akt-referenciak"')&&!m[3].includes('data-archive-facts')),path+': archival exhibition and galleries must remain outside the disclosures');
 
  const geo=[...main.matchAll(/<p id="ebredes-geography">([^<]+)<\/p>/g)];
