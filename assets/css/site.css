@@ -7927,4 +7927,26 @@ body.apple-archive .collage.ebredes-reference-grid {
   body.apple-archive main .ebredes-disclosure--later .note { padding-inline:.75rem; }
 }
 
+/* Archive correspondence is disclosed inline, not presented as a sales dock. */
+body.apple-archive [data-art-contact-value][hidden],
+body.apple-archive [data-art-contact-reveal][hidden] { display:none!important; }
+body.apple-archive button.art-contact-reveal:not(.btn) {
+  appearance:none;
+  background:none;
+  border:0;
+  padding:0;
+  color:inherit;
+  font:inherit;
+  text-align:inherit;
+  text-decoration:underline;
+  text-underline-offset:.2em;
+  cursor:pointer;
+}
+body.apple-archive button.art-contact-reveal:focus-visible,
+body.apple-archive a[data-art-contact-value]:focus-visible {
+  outline:2px solid currentColor;
+  outline-offset:3px;
+}
+body.apple-archive a[data-art-contact-value] { overflow-wrap:anywhere; }
+
 /* APPLE-RESPONSIVE-CONTRACT-V1:END */

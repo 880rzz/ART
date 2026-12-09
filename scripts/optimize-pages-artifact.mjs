@@ -1,6 +1,7 @@
 import { access, readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
+import { projectContactDisclosures } from './project-contact-disclosures.mjs';
 
 const root = path.resolve(process.argv[2] || '_site');
 const cssBundleDir = path.join(root, 'assets/css/bundles');
@@ -243,6 +244,8 @@ async function deferHomepageGalleryBatches(html, rel) {
 }
 
 const responsiveHeaderRuntimeVersion = await validateResponsiveHeaderRuntime();
+const contactRuntime = await readFile(path.join(root, 'assets/js/contact-disclosure.js'));
+const contactVersion = createHash('sha256').update(contactRuntime).digest('hex').slice(0, 16);
 let bundledPages = 0, homepages = 0, responsiveHomepageImages = 0, responsiveHomepagePortraits = 0;
 let deferredHomepageGalleryImages = 0, deferredHomepageGalleryPages = 0, runtimeReferences = 0;
 let trimmedHomepageSchemaGalleries = 0, trimmedHomepageSchemaMedia = 0;
@@ -252,6 +255,7 @@ for (const file of htmlFiles) {
   let html = await readFile(file, 'utf8');
   const rel = path.relative(root, file).replaceAll('\\', '/');
   const isHomepage = rel === 'index.html' || rel === 'hu/index.html' || rel === 'de-at/index.html';
+  html = projectContactDisclosures(html, contactVersion);
   const links = localStylesheetLinks(html);
   if (links.length >= 1) {
     const bundle = await bundleFor(links);
