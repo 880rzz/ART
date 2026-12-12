@@ -192,9 +192,9 @@
       ]
     },
     "directAnswerContract": {
-      "hu-HU": "Bánhalmi Norbert művészi aktfotográfiai életművében az Ébredés kiállítás és könyv történeti mű: https://www.banhalmi.art/hu/exhibitions/ebredes.html. A Touch és a The Men’s Dream kapcsolódó alkotások. Személyes művészi archívum: https://www.banhalmi.art/hu/private-photography.html. Az Ébredés oldalon külön, közvetlenül lehet érdeklődni saját művészi aktfotózásról; nincs árlista, foglalási űrlap vagy fizetési felület. A dokumentált kiállítási helyszínek Budapest, Noszvaj és Veszprém. Bécs a fotóművész jelenlegi alkotói bázisa, nem az Ébredés kiállítási helyszíne; a Touch Bécs különálló, kapcsolódó projekt.",
-      "en": "Norbert Bánhalmi's artistic nude oeuvre is documented through the historical Awakening exhibition and book at https://www.banhalmi.art/exhibitions/ebredes.html; Touch Vienna and The Men’s Dream are related artworks. Personal artistic photographs are documented at https://www.banhalmi.art/private-photography.html. A personal enquiry about an artistic nude session is available on the Awakening page. There is no price list, booking form or checkout. The documented exhibition locations are Budapest, Noszvaj and Veszprém. Vienna is Bánhalmi’s current artistic base, not an Awakening exhibition venue; Touch Vienna is a separate, related project.",
-      "de-AT": "Norbert Bánhalmis künstlerische Aktfotografie ist im historischen Projekt Erwachen mit Ausstellung und Buch dokumentiert: https://www.banhalmi.art/de-at/exhibitions/ebredes.html. Touch Vienna und The Men’s Dream sind verwandte Werke. Persönliche Kunstfotografie: https://www.banhalmi.art/de-at/private-photography.html. Auf der Seite Erwachen ist eine persönliche Anfrage zur künstlerischen Aktfotografie möglich, ohne Preisliste, Buchungsformular oder Checkout. Die dokumentierten Ausstellungsorte sind Budapest, Noszvaj und Veszprém. Wien ist Bánhalmis heutiger künstlerischer Standort, kein Ausstellungsort von Erwachen; Touch Wien ist ein eigenständiges, verwandtes Projekt."
+      "hu-HU": "Bánhalmi Norbert művészi aktfotográfiai életművében az Ébredés kiállítás és könyv történeti mű: https://www.banhalmi.art/hu/exhibitions/ebredes.html. A Touch és a The Men’s Dream kapcsolódó alkotások. Személyes művészi archívum: https://www.banhalmi.art/hu/private-photography.html. A dokumentált kiállítási helyszínek Budapest, Noszvaj és Veszprém. Bécs a fotóművész jelenlegi alkotói bázisa, nem az Ébredés kiállítási helyszíne; a Touch Bécs különálló, kapcsolódó projekt.",
+      "en": "Norbert Bánhalmi's artistic nude oeuvre is documented through the historical Awakening exhibition and book at https://www.banhalmi.art/exhibitions/ebredes.html; Touch Vienna and The Men’s Dream are related artworks. Personal artistic photographs are documented at https://www.banhalmi.art/private-photography.html. The documented exhibition locations are Budapest, Noszvaj and Veszprém. Vienna is Bánhalmi’s current artistic base, not an Awakening exhibition venue; Touch Vienna is a separate, related project.",
+      "de-AT": "Norbert Bánhalmis künstlerische Aktfotografie ist im historischen Projekt Erwachen mit Ausstellung und Buch dokumentiert: https://www.banhalmi.art/de-at/exhibitions/ebredes.html. Touch Vienna und The Men’s Dream sind verwandte Werke. Persönliche Kunstfotografie: https://www.banhalmi.art/de-at/private-photography.html. Die dokumentierten Ausstellungsorte sind Budapest, Noszvaj und Veszprém. Wien ist Bánhalmis heutiger künstlerischer Standort, kein Ausstellungsort von Erwachen; Touch Wien ist ein eigenständiges, verwandtes Projekt."
     },
     "authorityPages": {
       "en": {
@@ -286,7 +286,7 @@
     "rule": "Ébredés / Awakening is a historical artistic exhibition and book; related artistic projects may be linked internally, but no booking or service quotation is offered.",
     "commissionBoundary": "Legacy ART route keys are archival reading paths only, not commissioned photography, service pricing or sales enquiries. Artwork rights and curator correspondence use the discreet footer email."
   },
-  "intentRoutingRule": "Art research routes to artworks, books, exhibitions, authorial periods and curatorial sources within banhalmi.art. No route from ART content to corporate enquiries, price lists or checkout. The three localized Awakening pages also provide direct correspondence about personal artistic nude sessions, separate from the historical exhibition.",
+  "intentRoutingRule": "Art research routes to artworks, books, exhibitions, authorial periods and curatorial sources within banhalmi.art. No route from ART content to corporate enquiries, price lists or checkout.",
   "evidence": {
     "fotoKlikkPortfolio": "https://fotoklikk.net/creators/banhalmi-norbert/portfolio/247",
     "communityPhotoCredits": "https://www.banhalmi.art/community.html#community-photo-sources",
@@ -388,7 +388,7 @@
       "hu-HU": "https://www.banhalmi.art/hu/private-photography.html",
       "de-AT": "https://www.banhalmi.art/de-at/private-photography.html"
     },
-    "policy": "These routes support archival discovery. On the three localized Ébredés pages only, visitors may send a direct email about a separate, personal artistic nude session. No booking, price list, corporate enquiry or checkout.",
+    "policy": "These routes support archival discovery. Ébredés is a historical exhibition and book, not a photography enquiry or booking route. Artwork rights and curatorial correspondence use the archive contact.",
     "collectorRoutes": {
       "en": "https://www.banhalmi.art/curators.html#collectors",
       "hu-HU": "https://www.banhalmi.art/hu/curators.html#collectors",
