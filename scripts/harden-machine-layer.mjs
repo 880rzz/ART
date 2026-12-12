@@ -445,6 +445,14 @@ export function hardenMachineLayer(siteRoot = '_site') {
   ]) if (stampMachineDocument(root, rel)) stampedDocuments += 1;
 
   const forbiddenContact = 'viko@banhalmi.at';
+
+  // The archival-only Ébredés decision also applies to the generated discovery surfaces.
+  const retiredEbredesOffer = /personal artistic nude sessions?|a personal enquiry about an artistic nude session|lehet érdeklődni saját művészi aktfotózásról|eine persönliche Anfrage zur künstlerischen Aktfotografie/i;
+  for (const rel of ['llms.txt', 'ai.txt', 'api/v1/identity.json', 'machine-manifest.json', sourceRel]) {
+    const artifactText = fs.readFileSync(path.join(root, rel), 'utf8');
+    if (retiredEbredesOffer.test(artifactText)) throw new Error(`${rel} reintroduced the retired Ébredés session offer.`);
+  }
+
   for (const rel of ['llms.txt', 'ai.txt']) {
     const text = fs.readFileSync(path.join(root, rel), 'utf8');
     if (text.includes(forbiddenContact)) throw new Error(`${rel} leaked unnecessary collaborator email ${forbiddenContact}.`);
