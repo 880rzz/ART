@@ -69,7 +69,7 @@ function archiveEntityCopy(pageLanguage) {
   }[locale];
 }
 
-export function transformJsonLdScripts(html, { maxAssociatedMedia, dateModified, professionalIdentityMirror, personAuthority }) {
+export function transformJsonLdScripts(html, { maxAssociatedMedia, archiveReferenceGalleryId, dateModified, professionalIdentityMirror, personAuthority }) {
   // The ART-owned Person @id is a stable cross-site identity key, not a permission to
   // reproduce commercial positioning inside Norbert Bánhalmi's art archive.
   const pageLanguage = (html.match(/<html\b[^>]*\blang=["']([^"']+)/i)?.[1] || 'en').toLowerCase();
@@ -187,7 +187,7 @@ export function transformJsonLdScripts(html, { maxAssociatedMedia, dateModified,
         identityNodes += 1;
       }
 
-      if (types.includes('ImageGallery') && Array.isArray(node.associatedMedia) && node.associatedMedia.length > maxAssociatedMedia) {
+      if (types.includes('ImageGallery') && !(archiveReferenceGalleryId && node['@id'] === archiveReferenceGalleryId) && Array.isArray(node.associatedMedia) && node.associatedMedia.length > maxAssociatedMedia) {
         removedMedia += node.associatedMedia.length - maxAssociatedMedia;
         node.associatedMedia = node.associatedMedia.slice(0, maxAssociatedMedia);
         galleries += 1;
@@ -313,6 +313,11 @@ export function hardenMachineLayer(siteRoot = '_site') {
     throw new Error('ART canonical BANHALMI/BANHALMI Photography/Photography Team mirror drifted.');
   }
 
+  const ebredesReferenceGalleryIds = new Map(
+    ['en', 'hu-HU', 'de-AT'].map(locale => artisticIntent.authorityPages[locale])
+      .map(({ path, url }) => [path, `${url}#ebredes-reference-gallery`])
+  );
+
   const identity = {
     schemaVersion: core.schemaVersion,
     generatedFrom,
@@ -419,6 +424,7 @@ export function hardenMachineLayer(siteRoot = '_site') {
     const before = fs.readFileSync(file, 'utf8');
     const transformed = transformJsonLdScripts(before, {
       maxAssociatedMedia: limit,
+      archiveReferenceGalleryId: ebredesReferenceGalleryIds.get(rel),
       dateModified: commitDateFor(rel),
       professionalIdentityMirror,
       personAuthority: core.person
@@ -474,7 +480,8 @@ export function hardenMachineLayer(siteRoot = '_site') {
     const scriptMatches = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
     let canonicalOrgSeen = false;
     let canonicalBrandSeen = false;
-
+    const archiveReferenceGalleryId = ebredesReferenceGalleryIds.get(rel);
+    let archiveReferenceGalleryCount = 0;
 
     for (const match of scriptMatches) {
       let data;
@@ -486,7 +493,14 @@ export function hardenMachineLayer(siteRoot = '_site') {
           return;
         }
         const types = typesOf(node);
-        if (types.includes('ImageGallery') && Array.isArray(node.associatedMedia) && node.associatedMedia.length > limit) {
+        if (types.includes('ImageGallery') && archiveReferenceGalleryId && node['@id'] === archiveReferenceGalleryId) {
+          archiveReferenceGalleryCount += 1;
+          const media = Array.isArray(node.associatedMedia) ? node.associatedMedia : [];
+          if (media.length !== 16 || new Set(media.map(image => image.contentUrl)).size !== 16 ||
+              !media.every(image => image.contentUrl && image.creator && image.creditText && image.copyrightNotice && image.license && image.acquireLicensePage)) {
+            throw new Error(`${rel} must retain all 16 Ébredés reference image rights records in the production artifact.`);
+          }
+        } else if (types.includes('ImageGallery') && Array.isArray(node.associatedMedia) && node.associatedMedia.length > limit) {
           throw new Error(`${rel} still contains ImageGallery with ${node.associatedMedia.length} associatedMedia entries; limit is ${limit}.`);
         }
         if (node['@id'] === professionalIdentityMirror.organization.id && types.includes('Organization')) {
@@ -503,6 +517,7 @@ export function hardenMachineLayer(siteRoot = '_site') {
       visit(data);
     }
 
+    if (archiveReferenceGalleryId && archiveReferenceGalleryCount !== 1) throw new Error(`${rel} lost its unique Ébredés reference gallery in the production artifact.`);
     if (canonicalOrgSeen) {
       organizationPages += 1;
       if (!canonicalBrandSeen) throw new Error(`${rel} publishes canonical Organization without canonical BANHALMI Brand node.`);

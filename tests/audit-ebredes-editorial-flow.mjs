@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { transformJsonLdScripts } from '../scripts/harden-machine-layer.mjs';
 const pages=['exhibitions/ebredes.html','hu/exhibitions/ebredes.html','de-at/exhibitions/ebredes.html'];
-const authority=JSON.parse(fs.readFileSync('data/machine-core.json','utf8')).artisticIntentProjection.authorityPages;
+const core=JSON.parse(fs.readFileSync('data/machine-core.json','utf8'));
+const authority=core.artisticIntentProjection.authorityPages;
 for(const path of pages){
  const html=fs.readFileSync(path,'utf8');
  const main=html.split('<main')[1]?.split('</main>')[0]||'';
@@ -52,6 +54,17 @@ for(const path of pages){
   assert.equal(record.acquireLicensePage,'https://www.banhalmiphotography.com/requestaquote/');
   assert.equal(record.isFamilyFriendly,false);
  }
+
+ const projectionOptions={
+  maxAssociatedMedia:core.schemaPolicy.homepageImageGalleryRepresentativeLimit,
+  dateModified:'2026-12-12T00:00:00Z',
+  professionalIdentityMirror:core.professionalIdentityMirror,
+  personAuthority:core.person,
+ };
+ const referenceId=intent.url+'#ebredes-reference-gallery';
+ const projectArchive=opts=>JSON.parse(transformJsonLdScripts(html,opts).html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'].find(node=>node['@id']===referenceId);
+ assert.equal(projectArchive(projectionOptions).associatedMedia.length,12,path+': generic representative gallery limit must stay 12');
+ assert.deepEqual(projectArchive({...projectionOptions,archiveReferenceGalleryId:referenceId}).associatedMedia,refGallery.associatedMedia,path+': production must preserve all 16 original per-image rights records as data');
   const page=schema.find(x=>x['@type']==='WebPage');
  assert.equal(page.name,intent.pageTitle,path+': source and production page titles diverge');
  assert.equal(page.description,intent.metaDescription,path+': source and production archive descriptions diverge');
