@@ -255,6 +255,9 @@ jobs:
       - name: Package verified Pages archive including agent entry point
         run: node scripts/package-pages-artifact.mjs _site "${{ runner.temp }}/artifact.tar"
 
+      - name: Block secrets from the exact Pages artifact
+        run: bash .github/security/scan.sh artifact "$RUNNER_TEMP/artifact.tar"
+
       - name: Upload verified Pages artifact
         id: upload
         uses: actions/upload-artifact@v7
