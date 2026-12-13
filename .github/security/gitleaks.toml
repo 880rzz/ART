@@ -1,0 +1,16 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "public asset revision or content checksum"
+condition = 'AND'
+regexTarget = 'line'
+paths = ['^tools[/\\]audit-contact-dock-assets\.mjs$']
+regexes = ["^\\s*const HOME_CSS_TOKEN = '20261025-voice-lean-v1';\\s*$"]
+
+[[allowlists]]
+description = "public asset revision or content checksum"
+condition = 'AND'
+regexTarget = 'line'
+paths = ['^\.github[/\\]workflows[/\\]repair-v91-runtime-cache\.yml$']
+regexes = ["^\\s*const oldToken='20260810-chronology-surface-v90';\\s*$"]
