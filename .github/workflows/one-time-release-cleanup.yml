@@ -1,1 +1,60 @@
-bmFtZTogUmVtb3ZlIHZlcmlmaWVkIG1pc3BsYWNlZCByZWxlYXNlcwpvbjoKICBwdXNoOgogICAgYnJhbmNoZXM6CiAgICAgIC0gb3BlcmF0aW9ucy9yZW1vdmUtbWlzcGxhY2VkLXJlbGVhc2VzLTIwMjYxMjEzCnBlcm1pc3Npb25zOgogIGNvbnRlbnRzOiB3cml0ZQpjb25jdXJyZW5jeToKICBncm91cDogYXJ0LW9uZS10aW1lLXJlbGVhc2UtY2xlYW51cC0yMDI2MTIxMwogIGNhbmNlbC1pbi1wcm9ncmVzczogZmFsc2UKam9iczoKICBjbGVhbnVwOgogICAgaWY6IGdpdGh1Yi5yZXBvc2l0b3J5ID09ICc4ODByenovQVJUJwogICAgcnVucy1vbjogdWJ1bnR1LTI0LjA0CiAgICB0aW1lb3V0LW1pbnV0ZXM6IDUKICAgIHN0ZXBzOgogICAgICAtIG5hbWU6IFZhbGlkYXRlIG1hdGNoZWQgYmFja3VwcyBhbmQgcmVtb3ZlIHJlbGVhc2UgcmVjb3JkcyBvbmx5CiAgICAgICAgZW52OgogICAgICAgICAgR0hfVE9LRU46ICR7eyBnaXRodWIudG9rZW4gfX0KICAgICAgICBzaGVsbDogYmFzaAogICAgICAgIHJ1bjogfAogICAgICAgICAgcHl0aG9uMyAtIDw8J1BZJwogICAgICAgICAgaW1wb3J0IGhhc2hsaWIsIGpzb24sIG9zLCB1cmxsaWIuZXJyb3IsIHVybGxpYi5yZXF1ZXN0CiAgICAgICAgICBhc3NlcnQgb3MuZW52aXJvblsiR0lUSFVCX1JFUE9TSVRPUlkiXSA9PSAiODgwcnp6L0FSVCIKICAgICAgICAgIGVuZHBvaW50ID0gImh0dHBzOi8vYXBpLmdpdGh1Yi5jb20vcmVwb3MvODgwcnp6L0FSVCIKICAgICAgICAgIGFsbG93ZWQgPSB7IjQzODEzMzkzOSI6Ijk3ODhmMDI4YzYyOThkMTQyY2JhMTE2MjMzMGMxNTg4ODg5MzM4ODE4YTUxNzJkN2E3NTgyMGMxNWUwMzg2MzciLCI0MzgxNDc5NjIiOiIzZDY3YWU1Yzc4ZTA1OTk4MmQ0OWVmNTY1N2VmOTI4MjUxZDRiNmQ5NjU5ZjRjOGI3YWNkNjVmYWE4OWM0NTBkIiwiNDM4MTcxMTI1IjoiYTZlM2VmYTM1MjY0OTU5YTY4YTAzNWYyMjgyZDZjNDlkZWFiNWE2MjJkYmFhNTgwN2I3YjIzMzZhNjUwOWIyYiIsIjQzODIyMDE5MyI6ImRkNmQ0YzUxOTNjMTdhMzQ4NDYxYzljOTg4Nzg3ZjFlMTJjNGYyYjVjMzRkMDdmNmEwY2VmYzA2M2I0MmYwYmEifQogICAgICAgICAgZGVmIGFwaShwYXRoLCBtZXRob2Q9IkdFVCIsIGV4cGVjdGVkX3N0YXR1cz0yMDApOgogICAgICAgICAgICAgIHJlcSA9IHVybGxpYi5yZXF1ZXN0LlJlcXVlc3QoZW5kcG9pbnQgKyBwYXRoLCBtZXRob2Q9bWV0aG9kLCBoZWFkZXJzPXsKICAgICAgICAgICAgICAgICAgIkF1dGhvcml6YXRpb24iOiAiQmVhcmVyICIgKyBvcy5lbnZpcm9uWyJHSF9UT0tFTiJdLAogICAgICAgICAgICAgICAgICAiQWNjZXB0IjogImFwcGxpY2F0aW9uL3ZuZC5naXRodWIranNvbiIsCiAgICAgICAgICAgICAgICAgICJYLUdpdEh1Yi1BcGktVmVyc2lvbiI6ICIyMDIyLTExLTI4IiwKICAgICAgICAgICAgICB9KQogICAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgICAgd2l0aCB1cmxsaWIucmVxdWVzdC51cmxvcGVuKHJlcSwgdGltZW91dD0yMCkgYXMgcmVzOgogICAgICAgICAgICAgICAgICAgICAgYXNzZXJ0IHJlcy5zdGF0dXMgPT0gZXhwZWN0ZWRfc3RhdHVzCiAgICAgICAgICAgICAgICAgICAgICByZXR1cm4ganNvbi5sb2FkKHJlcykgaWYgZXhwZWN0ZWRfc3RhdHVzID09IDIwMCBlbHNlIE5vbmUKICAgICAgICAgICAgICBleGNlcHQgdXJsbGliLmVycm9yLkhUVFBFcnJvciBhcyBlcnJvcjoKICAgICAgICAgICAgICAgICAgaWYgZXJyb3IuY29kZSA9PSBleHBlY3RlZF9zdGF0dXM6CiAgICAgICAgICAgICAgICAgICAgICByZXR1cm4gTm9uZQogICAgICAgICAgICAgICAgICByYWlzZSBSdW50aW1lRXJyb3IoZiJHaXRIdWIgQVBJIHttZXRob2R9IHJldHVybmVkIEhUVFAge2Vycm9yLmNvZGV9IikgZnJvbSBOb25lCiAgICAgICAgICBhc3NlcnQgYXBpKCIiKVsicHJpdmF0ZSJdIGlzIEZhbHNlCiAgICAgICAgICByZWxlYXNlcyA9IGFwaSgiL3JlbGVhc2VzP3Blcl9wYWdlPTEwMCIpCiAgICAgICAgICBhc3NlcnQgbGVuKHJlbGVhc2VzKSA9PSA0IGFuZCBsZW4oe3N0cih4WyJpZCJdKSBmb3IgeCBpbiByZWxlYXNlc30pID09IDQKICAgICAgICAgIGFzc2VydCBzdW0obGVuKHhbImFzc2V0cyJdKSBmb3IgeCBpbiByZWxlYXNlcykgPT0gMTAKICAgICAgICAgIGZvciByZWxlYXNlIGluIHJlbGVhc2VzOgogICAgICAgICAgICAgIGlkZW50ID0gc3RyKHJlbGVhc2VbImlkIl0pCiAgICAgICAgICAgICAgYXNzZXJ0IGlkZW50IGluIGFsbG93ZWQgYW5kIG5vdCByZWxlYXNlWyJkcmFmdCJdIGFuZCBub3QgcmVsZWFzZS5nZXQoImltbXV0YWJsZSIsIEZhbHNlKQogICAgICAgICAgICAgIGRhdGEgPSBbcmVsZWFzZVsiaWQiXSwgcmVsZWFzZVsidGFnX25hbWUiXSwgcmVsZWFzZVsicHVibGlzaGVkX2F0Il0sCiAgICAgICAgICAgICAgICAgICAgICBzb3J0ZWQoW1thWyJpZCJdLCBhWyJzaXplIl0sIGEuZ2V0KCJkaWdlc3QiKSBvciAiIl0gZm9yIGEgaW4gcmVsZWFzZVsiYXNzZXRzIl1dKV0KICAgICAgICAgICAgICBkaWdlc3QgPSBoYXNobGliLnNoYTI1Nihqc29uLmR1bXBzKGRhdGEsIGVuc3VyZV9hc2NpaT1GYWxzZSwgc2VwYXJhdG9ycz0oIiwiLCAiOiIpKS5lbmNvZGUoKSkuaGV4ZGlnZXN0KCkKICAgICAgICAgICAgICBhc3NlcnQgZGlnZXN0ID09IGFsbG93ZWRbaWRlbnRdLCAiUmVsZWFzZSBtZXRhZGF0YSBjaGFuZ2VkOyBubyBkZWxldGlvbiBtYWRlIgogICAgICAgICAgdGFnc19iZWZvcmUgPSBhcGkoIi90YWdzP3Blcl9wYWdlPTEwMCIpCiAgICAgICAgICBmb3IgaWRlbnQgaW4gYWxsb3dlZDoKICAgICAgICAgICAgICBhcGkoIi9yZWxlYXNlcy8iICsgaWRlbnQsICJERUxFVEUiLCAyMDQpCiAgICAgICAgICBhc3NlcnQgYXBpKCIvcmVsZWFzZXM/cGVyX3BhZ2U9MTAwIikgPT0gW10KICAgICAgICAgIGZvciBpZGVudCBpbiBhbGxvd2VkOgogICAgICAgICAgICAgIGFwaSgiL3JlbGVhc2VzLyIgKyBpZGVudCwgZXhwZWN0ZWRfc3RhdHVzPTQwNCkKICAgICAgICAgIGFzc2VydCBhcGkoIi90YWdzP3Blcl9wYWdlPTEwMCIpID09IHRhZ3NfYmVmb3JlLCAiVW5leHBlY3RlZCBjb25jdXJyZW50IHRhZyBjaGFuZ2UiCiAgICAgICAgICBwcmludCgiRm91ciBhcHByb3ZlZCByZWxlYXNlcyByZW1vdmVkOyByZXBvc2l0b3J5IHN0aWxsIHB1YmxpYzsgb2xkIHJlbGVhc2UgSURzIGFic2VudCBhbmQgdGFncyB1bmNoYW5nZWQuIikKICAgICAgICAgIFBZCg==
+name: Remove verified misplaced releases
+on:
+  push:
+    branches:
+      - operations/remove-misplaced-releases-20261213
+permissions:
+  contents: write
+concurrency:
+  group: art-one-time-release-cleanup-20261213
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    if: github.repository == '880rzz/ART'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Validate matched backups and remove release records only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, urllib.error, urllib.request
+          assert os.environ["GITHUB_REPOSITORY"] == "880rzz/ART"
+          endpoint = "https://api.github.com/repos/880rzz/ART"
+          allowed = {"438133939":"9788f028c6298d142cba1162330c1588889338818a5172d7a75820c15e038637","438147962":"3d67ae5c78e059982d49ef5657ef928251d4b6d9659f4c8b7acd65faa89c450d","438171125":"a6e3efa35264959a68a035f2282d6c49deab5a622dbaa5807b7b2336a6509b2b","438220193":"dd6d4c5193c17a348461c9c988787f1e12c4f2b5c34d07f6a0cefc063b42f0ba"}
+          def api(path, method="GET", expected_status=200):
+              req = urllib.request.Request(endpoint + path, method=method, headers={
+                  "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                  "Accept": "application/vnd.github+json",
+                  "X-GitHub-Api-Version": "2022-11-28",
+              })
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as res:
+                      assert res.status == expected_status
+                      return json.load(res) if expected_status == 200 else None
+              except urllib.error.HTTPError as error:
+                  if error.code == expected_status:
+                      return None
+                  raise RuntimeError(f"GitHub API {method} returned HTTP {error.code}") from None
+          assert api("")["private"] is False
+          releases = api("/releases?per_page=100")
+          assert len(releases) == 4 and len({str(x["id"]) for x in releases}) == 4
+          assert sum(len(x["assets"]) for x in releases) == 10
+          for release in releases:
+              ident = str(release["id"])
+              assert ident in allowed and not release["draft"] and not release.get("immutable", False)
+              data = [release["id"], release["tag_name"], release["published_at"],
+                      sorted([[a["id"], a["size"], a.get("digest") or ""] for a in release["assets"]])]
+              digest = hashlib.sha256(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+              assert digest == allowed[ident], "Release metadata changed; no deletion made"
+          tags_before = api("/tags?per_page=100")
+          for ident in allowed:
+              api("/releases/" + ident, "DELETE", 204)
+          assert api("/releases?per_page=100") == []
+          for ident in allowed:
+              api("/releases/" + ident, expected_status=404)
+          assert api("/tags?per_page=100") == tags_before, "Unexpected concurrent tag change"
+          print("Four approved releases removed; repository still public; old release IDs absent and tags unchanged.")
+          PY
