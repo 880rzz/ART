@@ -8103,3 +8103,20 @@ body.apple-archive #menu[data-art-menu-accordion] .art-menu-dismiss:focus {
   body.apple-archive #menu[data-art-menu-accordion] .art-menu-group {border-color:CanvasText;}
   body.apple-archive #menu[data-art-menu-accordion] :is(.art-menu-heading,.m-main,.art-menu-dismiss):focus-visible {outline-color:Highlight;}
 }
+
+/* Give tall portrait phones a readable contents page rather than a short
+   cluster at the top. Only the closed overview gets this extra rhythm. */
+@media (max-width:700px) and (min-height:780px) and (orientation:portrait) {
+  body.apple-archive #menu[data-art-menu-accordion]:not(:has(.art-menu-group[open])) .mwrap {
+    display:flex;
+    flex-direction:column;
+    row-gap:clamp(10px,1.9dvh,20px);
+    min-height:min(65dvh,37rem);
+  }
+  body.apple-archive #menu[data-art-menu-accordion]:not(:has(.art-menu-group[open])) .art-menu-heading {
+    min-height:clamp(72px,10dvh,94px);
+  }
+  body.apple-archive #menu[data-art-menu-accordion]:not(:has(.art-menu-group[open])) .m-foot {
+    margin-block-start:auto;
+  }
+}

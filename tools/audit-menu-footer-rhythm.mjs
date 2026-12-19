@@ -18,7 +18,12 @@ for(const width of widths){
    const headings=groups.map(group=>group.querySelector('.art-menu-heading').getBoundingClientRect());
    if(menu.dataset.artMenuAccordion!=='true'||groups.length!==3||groups.some(group=>group.open))issues.push('Menu did not start as three closed groups');
    if(headings.some((r,i)=>r.height<44||Math.abs(r.left-headings[0].left)>1||(i>0&&r.top<headings[i-1].bottom)))issues.push('Group headings are not one column of full-height targets');
-   const menuFooter=menu.querySelector('.art-menu-geography')?.textContent||'';
+   const geography=menu.querySelector('.art-menu-geography');
+   const menuFooter=geography?.textContent||'';
+   if(innerWidth<=700&&innerHeight>=780&&matchMedia('(orientation:portrait)').matches){
+    const steps=headings.slice(1).map((heading,i)=>heading.top-headings[i].top);
+    if(steps.some(step=>step<80||step>120)||!geography||geography.getBoundingClientRect().bottom-menu.getBoundingClientRect().top<innerHeight*.54)issues.push('Closed tall-phone menu does not use a comfortable vertical rhythm');
+   }
    if(!/(?:Vienna|Bécs|Wien)[^<]*Budapest/.test(menuFooter))issues.push('Archive city priority is not Vienna then Budapest');
    if(menu.getBoundingClientRect().top>nav.getBoundingClientRect().bottom+.1)issues.push('Background gap between header and menu');
    if(getComputedStyle(menu).backgroundColor!=='rgb(32, 37, 48)')issues.push('Menu background is translucent');
