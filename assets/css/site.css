@@ -365,6 +365,7 @@ header.hero:has(.hero-hover-video) .bg{z-index:-3}
   --art-line:rgba(255,255,255,.105);--art-accent-line:rgba(183,156,68,.34);
   --art-content:1160px;--art-reading:680px;--art-section:clamp(4.75rem,8vw,7.5rem);
   --art-gap:clamp(.9rem,1.45vw,1.35rem);--art-radius:14px;
+  --art-image-caption-gap:1rem;
   --art-body-leading:1.62;--art-sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif
 }
 *{box-sizing:border-box}html{text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%}
@@ -7488,7 +7489,7 @@ body.apple-archive main > section > .wrap > p.meta:not(:has(a)){
   font-weight:650!important;
   letter-spacing:.14em!important;
   text-transform:uppercase!important;
-  margin-top:clamp(1.1rem,1.8vw,1.6rem)!important;
+  margin-top:var(--art-section-meta-gap,clamp(1.1rem,1.8vw,1.6rem))!important;
   margin-bottom:.35rem!important;
 }
 body.apple-archive main a:not(.btn):not(.button):not(.cta):not(.brand):not(.banhalmi-contact-action):not(.banhalmi-contact-studio){
@@ -7919,7 +7920,7 @@ body.apple-archive .collage.ebredes-reference-grid {
   margin-block:clamp(1.25rem,3vw,2rem) 2.5rem;
 }
 .ebredes-reference-grid > li { break-inside:avoid; -webkit-column-break-inside:avoid; min-inline-size:0; }
-.ebredes-reference-grid figcaption { margin-top:.4rem; font-size:.875rem; line-height:1.45; }
+.ebredes-reference-grid figcaption { font-size:.875rem; line-height:1.45; }
 .ebredes-session { border-block:1px solid var(--bn-rule, currentColor); padding-block:clamp(1.25rem,4vw,2.5rem); margin-block:clamp(2rem,4vw,3rem); }
 
 /* The folded note already sits inside the disclosure gutter. Avoid double inset. */
@@ -7955,5 +7956,15 @@ body.apple-archive a[data-art-contact-value]:focus-visible {
   outline-offset:3px;
 }
 body.apple-archive a[data-art-contact-value] { overflow-wrap:anywhere; }
+
+/* Attached image information uses one inset across locales and breakpoints.
+   Do not reveal intentionally hidden gallery captions or affect editorial sidebars. */
+body.apple-archive main figure > :is(img,picture,a:has(> img)) + figcaption,
+body.apple-archive main figure > :is(img,picture,a:has(> img)) + figcaption.meta,
+body.apple-archive main > section > :is(#galwrap,.collage) + p.meta{
+  --art-section-meta-gap:var(--art-image-caption-gap);
+  margin-block-start:var(--art-image-caption-gap);
+  padding-block-start:0;
+}
 
 /* APPLE-RESPONSIVE-CONTRACT-V1:END */
