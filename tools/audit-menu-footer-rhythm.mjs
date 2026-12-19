@@ -141,9 +141,29 @@ for(const route of ['/','/hu/','/de-at/']){
   return {fit:groups.every(g=>g.getBoundingClientRect().bottom<=bounds.bottom+1),x:element.scrollWidth-element.clientWidth,first:document.activeElement===groups[0]};
  });
  if(!geometry.fit||geometry.x>1||!geometry.first)failures.push({width:320,route,issue:'Collapsed menu does not fit a short phone, or keyboard focus missed the first heading'});
+ // Production projects bare mail links into a reveal button plus a hidden
+ // address. Prove the trap visits the actual terminal stop in both states.
+ const entryUrl=page.url();
+ const dismiss=menu.locator('.art-menu-dismiss');
+ const reveal=menu.locator('.m-foot button[data-art-contact-reveal]');
+ const email=menu.locator('.m-foot a[data-art-contact-value]');
+ const hasFocus=async locator=>await locator.count()===1&&await locator.evaluate(element=>document.activeElement===element);
+ const check=(ok,issue)=>{if(!ok)failures.push({width:320,route,issue});};
+ check(await reveal.isVisible()&&!await email.isVisible(),'Menu email must start as one visible disclosure control, with the address hidden');
  await page.keyboard.press('Shift+Tab');
+ check(await hasFocus(dismiss),'Reverse focus from the first heading missed the dialog close control');
  await page.keyboard.press('Shift+Tab');
- if(!await menu.locator('.m-foot a').first().evaluate(link=>document.activeElement===link))failures.push({width:320,route,issue:'Reverse focus did not wrap inside the menu'});
+ check(await hasFocus(reveal),'Reverse focus did not wrap to the visible email disclosure');
+ await page.keyboard.press('Tab');
+ check(await hasFocus(dismiss),'Forward focus did not wrap from the email disclosure');
+ await page.keyboard.press('Shift+Tab');
+ await page.keyboard.press('Enter');
+ check(await email.isVisible()&&!await reveal.isVisible()&&await hasFocus(email),'Revealing the menu email did not expose and focus the address');
+ await page.keyboard.press('Tab');
+ check(await hasFocus(dismiss),'Forward focus did not wrap from the revealed email');
+ await page.keyboard.press('Shift+Tab');
+ check(await hasFocus(email),'Reverse focus did not wrap to the revealed email');
+ check(page.url()===entryUrl,'Disclosing the menu email unexpectedly left the page');
  await page.keyboard.press('Escape');
  if(!await burger.evaluate(button=>document.activeElement===button))failures.push({width:320,route,issue:'Keyboard close did not restore the opener'});
  await page.close();
