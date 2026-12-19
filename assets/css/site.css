@@ -7956,7 +7956,7 @@ body.apple-archive a[data-art-contact-value]:focus-visible {
 }
 body.apple-archive a[data-art-contact-value] { overflow-wrap:anywhere; }
 
-/* APPLE-RESPONSIVE-CONTRACT-V1:END */
+
 
 
 /* ART archive contents: one readable track at every width, with scroll only
@@ -8121,3 +8121,5 @@ body.apple-archive #menu[data-art-menu-accordion] .art-menu-dismiss:focus {
     margin-block-start:auto;
   }
 }
+
+/* APPLE-RESPONSIVE-CONTRACT-V1:END */
