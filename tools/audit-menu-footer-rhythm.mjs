@@ -17,7 +17,7 @@ for(const width of widths){
    const groups=[...menu.querySelectorAll('.art-menu-group')];
    const headings=groups.map(group=>group.querySelector('.art-menu-heading').getBoundingClientRect());
    if(menu.dataset.artMenuAccordion!=='true'||groups.length!==3||groups.some(group=>group.open))issues.push('Menu did not start as three closed groups');
-   if(headings.some((r,i)=>r.height<44||Math.abs(r.left-headings[0].left)>1||(i>0&&r.top<headings[i-1].bottom)))issues.push('Group headings are not one column of full-height targets');
+   if(headings.some((r,i)=>r.height<44||Math.abs(r.left-headings[0].left)>1||Math.abs(r.right-headings[0].right)>1||(i>0&&r.top<headings[i-1].bottom)))issues.push('Group headings are not one column of full-height targets');
    const geography=menu.querySelector('.art-menu-geography');
    const menuFooter=geography?.textContent||'';
    if(innerWidth<=700&&innerHeight>=780&&matchMedia('(orientation:portrait)').matches){
