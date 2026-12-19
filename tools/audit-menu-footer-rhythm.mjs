@@ -15,7 +15,11 @@ for(const width of widths){
   const issues=await page.evaluate(()=>{
    const issues=[];const menu=document.querySelector('#menu'),nav=document.querySelector('body>nav');
    const groups=[...menu.querySelectorAll('.art-menu-group')];
-   const headings=groups.map(group=>group.querySelector('.art-menu-heading').getBoundingClientRect());
+   const headingNodes=groups.map(group=>group.querySelector('.art-menu-heading'));
+   const headings=headingNodes.map(heading=>heading.getBoundingClientRect());
+   const headingIcons=headingNodes.map(heading=>getComputedStyle(heading,'::before'));
+   if(new Set(headingIcons.map(icon=>icon.maskImage)).size!==3||headingIcons.some(icon=>icon.maskImage==='none'||icon.content!=='""'||parseFloat(icon.width)!==14||parseFloat(icon.height)!==14))issues.push('Menu headings need three distinct decorative 14px icons');
+   if(headingNodes.some(heading=>parseFloat(getComputedStyle(heading).columnGap)<8))issues.push('Menu heading icon touches its label');
    if(menu.dataset.artMenuAccordion!=='true'||groups.length!==3||groups.some(group=>group.open))issues.push('Menu did not start as three closed groups');
    if(headings.some((r,i)=>r.height<44||Math.abs(r.left-headings[0].left)>1||Math.abs(r.right-headings[0].right)>1||(i>0&&r.top<headings[i-1].bottom)))issues.push('Group headings are not one column of full-height targets');
    const geography=menu.querySelector('.art-menu-geography');
