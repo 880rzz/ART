@@ -275,6 +275,61 @@
     }
   });
 
+  /* ART menu contents: promote the existing three archive groups without
+     changing their localized destinations or their no-runtime source links. */
+  const menuGroups = [];
+  const menuHeaders = [];
+  let menuDismiss = null;
+  let menuOpener = null;
+  let menuWasOpen = false;
+  const menuWrap = menu?.querySelector(':scope > .mwrap');
+  const sourceGroups = [...(menuWrap?.querySelectorAll(':scope > .m-group') || [])];
+  if (sourceGroups.length === 3 && sourceGroups.every((group) => group.querySelector(':scope > .m-group-title'))) {
+    menu.dataset.artMenuAccordion = 'true';
+    sourceGroups.forEach((group, groupIndex) => {
+      const title = group.querySelector(':scope > .m-group-title');
+      const section = document.createElement('details');
+      section.className = 'art-menu-group';
+      section.name = 'art-navigation-groups';
+      const summary = document.createElement('summary');
+      summary.className = 'art-menu-heading';
+      summary.textContent = title.textContent;
+      const options = document.createElement('div');
+      options.className = 'art-menu-submenu';
+      title.remove();
+      options.append(...group.childNodes);
+      options.querySelectorAll(':scope > a.m-main').forEach((link, index) => {
+        const description = link.nextElementSibling;
+        if (!description?.matches('.m-desc') || description.querySelector('a,button,input,select,textarea,summary')) return;
+        const label = document.createElement('span');
+        label.className = 'art-menu-link-label';
+        label.id = `art-menu-label-${groupIndex}-${index}`;
+        label.append(...link.childNodes);
+        if (!description.id) description.id = `art-menu-description-${groupIndex}-${index}`;
+        link.setAttribute('aria-labelledby', label.id);
+        link.setAttribute('aria-describedby', description.id);
+        link.append(label, description);
+      });
+      section.append(summary, options);
+      group.replaceWith(section);
+      menuGroups.push(section);
+      menuHeaders.push(summary);
+      // Old browsers without native name-group support still open only one.
+      section.addEventListener('toggle', () => {
+        if (!section.open || !body.classList.contains('menu-open')) return;
+        menuGroups.forEach((other) => { if (other !== section) other.open = false; });
+        requestAnimationFrame(() => {
+          if (section.open && body.classList.contains('menu-open')) summary.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        });
+      });
+    });
+    menuDismiss = document.createElement('button');
+    menuDismiss.type = 'button';
+    menuDismiss.className = 'art-menu-dismiss';
+    menuDismiss.textContent = menuLabels.close;
+    menuWrap.prepend(menuDismiss);
+  }
+
   const menuBackground = new Map();
   const syncMenu = () => {
     const open = body.classList.contains('menu-open');
@@ -283,9 +338,13 @@
       if (!button.hasAttribute('aria-controls') && menu?.id) button.setAttribute('aria-controls', menu.id);
       button.setAttribute('aria-label', open ? menuLabels.close : menuLabels.open);
     });
-    if (menu) menu.setAttribute('aria-hidden', String(!open));
+    if (menu) {
+      menu.setAttribute('aria-hidden', String(!open));
+      menu.inert = !open;
+    }
     // The overlay owns interaction while open; restore each original state.
     if (open) {
+      if (!menuWasOpen && menu) menu.scrollTop = 0;
       document.querySelectorAll('main, footer, .banhalmi-contact-dock').forEach((element) => {
         if (!menuBackground.has(element)) menuBackground.set(element, element.inert);
         element.inert = true;
@@ -293,12 +352,15 @@
     } else {
       menuBackground.forEach((inert, element) => { element.inert = inert; });
       menuBackground.clear();
+      if (menuWasOpen) menuGroups.forEach((section) => { section.open = false; });
     }
+    menuWasOpen = open;
   };
 
-  const closeMenu = () => {
+  const closeMenu = (restoreFocus = false) => {
     body.classList.remove('menu-open');
     syncMenu();
+    if (restoreFocus) (menuOpener || buttons[0])?.focus({ preventScroll: true });
   };
 
   /* Same-page fragment navigation runs only after the fixed overlay releases
@@ -332,20 +394,47 @@
   if (!buttons.length || !menu) return;
 
   buttons.forEach((button) => {
-    button.addEventListener('click', () => requestAnimationFrame(syncMenu));
+    button.addEventListener('click', (event) => {
+      menuOpener = button;
+      syncMenu();
+      if (event.detail === 0 && body.classList.contains('menu-open')) {
+        (menuHeaders[0] || menu.querySelector('a[href]'))?.focus({ preventScroll: true });
+      }
+    });
   });
 
+  menuDismiss?.addEventListener('click', () => closeMenu(true));
   menu.addEventListener('click', (event) => {
     const link = event.target.closest('a');
     if (!link) return;
     closeMenu();
   });
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || !body.classList.contains('menu-open')) return;
-    closeMenu();
-    buttons[0]?.focus();
+  const menuFocusables = () => [...menu.querySelectorAll('a[href],button,summary,[tabindex]')].filter((element) => {
+    if ((element.tabIndex < 0 && !element.matches('summary:not([tabindex])')) || element.matches(':disabled') || !element.getClientRects().length) return false;
+    const closedGroup = element.closest('details:not([open])');
+    return !closedGroup || (element.matches('summary') && element.parentElement === closedGroup);
   });
+
+  // Handle the boundaries before legacy archival pages' inline bubble handlers.
+  document.addEventListener('keydown', (event) => {
+    if (!body.classList.contains('menu-open')) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      closeMenu(true);
+      return;
+    }
+    if (event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return;
+    const stops = menuFocusables();
+    if (!stops.length) return;
+    const active = document.activeElement;
+    const edge = event.shiftKey ? stops[0] : stops[stops.length - 1];
+    if (active !== edge && stops.includes(active)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    (event.shiftKey ? stops[stops.length - 1] : stops[0]).focus();
+  }, true);
 
   // Archival pages also close the menu through their original inline handlers.
   new MutationObserver(syncMenu).observe(body, { attributes: true, attributeFilter: ['class'] });

@@ -14,6 +14,12 @@ for(const width of widths){
   await page.waitForFunction(()=>document.querySelector('main').inert);
   const issues=await page.evaluate(()=>{
    const issues=[];const menu=document.querySelector('#menu'),nav=document.querySelector('body>nav');
+   const groups=[...menu.querySelectorAll('.art-menu-group')];
+   const headings=groups.map(group=>group.querySelector('.art-menu-heading').getBoundingClientRect());
+   if(menu.dataset.artMenuAccordion!=='true'||groups.length!==3||groups.some(group=>group.open))issues.push('Menu did not start as three closed groups');
+   if(headings.some((r,i)=>r.height<44||Math.abs(r.left-headings[0].left)>1||(i>0&&r.top<headings[i-1].bottom)))issues.push('Group headings are not one column of full-height targets');
+   const menuFooter=menu.querySelector('.art-menu-geography')?.textContent||'';
+   if(!/(?:Vienna|Bécs|Wien)[^<]*Budapest/.test(menuFooter))issues.push('Archive city priority is not Vienna then Budapest');
    if(menu.getBoundingClientRect().top>nav.getBoundingClientRect().bottom+.1)issues.push('Background gap between header and menu');
    if(getComputedStyle(menu).backgroundColor!=='rgb(32, 37, 48)')issues.push('Menu background is translucent');
    const dock=document.querySelector('.banhalmi-contact-dock');
@@ -28,8 +34,27 @@ for(const width of widths){
    }
    return issues;
   });
+  if(['/','/hu/','/de-at/','/exhibitions/euforia.html','/hu/exhibitions/euforia.html','/de-at/exhibitions/euforia.html'].includes(route)){
+   const groups=page.locator('#menu .art-menu-group');
+   await groups.nth(0).locator('summary').press('Enter');
+   if(!await groups.nth(0).evaluate(group=>group.open))issues.push('Archive menu group did not open by keyboard');
+   if(!await groups.nth(0).locator('.m-desc').first().isVisible())issues.push('Opened menu does not expose its descriptions');
+   if(await groups.nth(1).locator('.m-desc').first().isVisible())issues.push('Closed menu exposes its descriptions');
+   issues.push(...await groups.nth(0).evaluate(group=>{
+    const warnings=[];const rows=[...group.querySelectorAll('.m-main')];
+    for(let i=0;i<rows.length;i++){
+     const row=rows[i],box=row.getBoundingClientRect(),desc=row.querySelector('.m-desc');
+     if(box.height<44||!desc||row.getAttribute('aria-describedby')!==desc.id)warnings.push('Submenu row lacks a 44px target or an accessible description');
+     if(i+1<rows.length&&desc&&rows[i+1].getBoundingClientRect().top-desc.getBoundingClientRect().bottom<16)warnings.push('Submenu description touches the next menu rule');
+    }
+    return warnings;
+   }));
+   await groups.nth(1).locator('summary').click();
+   if(await page.locator('#menu .art-menu-group[open]').count()!==1||!await groups.nth(1).evaluate(group=>group.open))issues.push('More than one menu group is open after selection');
+  }
   await page.keyboard.press('Escape');
   await page.waitForFunction(()=>!document.querySelector('main').inert);
+  if(!await page.locator('.burger').first().evaluate(button=>document.activeElement===button))issues.push('Escape did not restore focus to the menu trigger');
   const closed=await page.evaluate(()=>!document.querySelector('main').inert&&!document.body.classList.contains('menu-open'));
   if(!closed)issues.push('Closing menu did not restore the page');
   issues.push(...await page.evaluate(()=>{
@@ -95,6 +120,29 @@ for(const width of widths){
   for(const issue of issues)failures.push({width,route,issue});states++;
  }
  await page.close();
+}
+for(const route of ['/','/hu/','/de-at/']){
+ const page=await browser.newPage({viewport:{width:320,height:480}});
+ await page.goto(base+route);
+ const decline=page.locator('#consent .c-no');
+ if(await decline.isVisible())await decline.click();
+ const burger=page.locator('.burger').first();
+ await burger.press('Enter');
+ const menu=page.locator('#menu');
+ await menu.locator('.art-menu-heading').first().waitFor({state:'visible'});
+ const geometry=await menu.evaluate(element=>{
+  const bounds=element.getBoundingClientRect();
+  const groups=[...element.querySelectorAll('.art-menu-heading')];
+  return {fit:groups.every(g=>g.getBoundingClientRect().bottom<=bounds.bottom+1),x:element.scrollWidth-element.clientWidth,first:document.activeElement===groups[0]};
+ });
+ if(!geometry.fit||geometry.x>1||!geometry.first)failures.push({width:320,route,issue:'Collapsed menu does not fit a short phone, or keyboard focus missed the first heading'});
+ await page.keyboard.press('Shift+Tab');
+ await page.keyboard.press('Shift+Tab');
+ if(!await menu.locator('.m-foot a').first().evaluate(link=>document.activeElement===link))failures.push({width:320,route,issue:'Reverse focus did not wrap inside the menu'});
+ await page.keyboard.press('Escape');
+ if(!await burger.evaluate(button=>document.activeElement===button))failures.push({width:320,route,issue:'Keyboard close did not restore the opener'});
+ await page.close();
+ states++;
 }
 await browser.close();fs.mkdirSync('artifacts',{recursive:true});fs.writeFileSync('artifacts/menu-footer-rhythm.json',JSON.stringify({states,widths,failures},null,2));
 if(failures.length){console.error(JSON.stringify(failures));process.exit(1);}console.log(`Menu/footer overlay rhythm passed: ${states} page/viewport states.`);
