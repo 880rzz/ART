@@ -33,7 +33,7 @@ EN címek: Person and context; Photograph record; Artistic reading; Sources and 
 
 DE címek: Person und Kontext; Aufnahmedaten; Künstlerische Lesart; Quellen und Provenienz; Öffentliches Nachleben.
 
-Summary: HU „Részletek és dokumentáció”; EN „Details and documentation”; DE „Details und Dokumentation”.
+Summary: mindhárom nyelven a művet azonosító név, helyi nyelvű képi kontextus és forrásjelölés. Egy oldalon ne ismétlődjenek azonos, általános címek. Új műnél a HU, EN és DE cím a galériatesztben is kapjon saját bejegyzést.
 
 Hosszú sajtólisták a nyilvános utóélet rovaton belül kaphatnak külön lenyílót. A külső főlenyíló ettől továbbra is egyetlen mű teljes dokumentációját tartalmazza.
 
