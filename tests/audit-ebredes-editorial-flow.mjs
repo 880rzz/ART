@@ -29,6 +29,13 @@ for(const path of pages){
  assert.match(inside.films,/id="ebredes-film-title"/);
  assert.match(inside.films,/youtu\.be\/npJ6YeYxQ64/);
  assert.match(inside.press,/<a href="https:\/\//);
+ const prefix=path.slice(0,-'exhibitions/ebredes.html'.length);
+ const nextBook=prefix+'books/book-anovilaga.html';
+ const nextBookLink='href="/'+nextBook+'"';
+ assert.equal(inside.later.split(nextBookLink).length-1,1,path+': next chapter must link the localized A Nő világa book exactly once');
+ const bookHtml=fs.readFileSync(nextBook,'utf8');
+ assert.ok(bookHtml.includes('<link rel="canonical" href="https://www.banhalmi.art/'+nextBook+'">'),path+': next book must be the canonical locale page');
+
  assert.ok(details.every(m=>!m[3].includes('id="galwrap"')&&!m[3].includes('id="akt-referenciak"')&&!m[3].includes('data-archive-facts')),path+': archival exhibition and galleries must remain outside the disclosures');
 
  const geo=[...main.matchAll(/<p id="ebredes-geography">([^<]+)<\/p>/g)];
