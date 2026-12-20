@@ -7960,19 +7960,36 @@ body.apple-archive a[data-art-contact-value] { overflow-wrap:anywhere; }
 
 
 /* ART archive contents: one readable track at every width, with scroll only
-   when a chapter’s full contents need it. The fixed site header owns Close. */
+   when a chapter’s full contents need it. Close and the disclosure arrows
+   share the same 44px column at the end of that track. */
+body.apple-archive {
+  --art-contents-width:44rem;
+  --art-contents-start:max(clamp(16px,5vw,56px),env(safe-area-inset-left));
+  --art-contents-end:max(clamp(20px,5vw,56px),env(safe-area-inset-right));
+  --art-contents-control:44px;
+  --art-contents-fit:calc(100vw - var(--art-contents-start) - var(--art-contents-end));
+  --art-contents-offset:max(0px,calc((var(--art-contents-fit) - var(--art-contents-width)) / 2));
+}
+body.apple-archive.menu-open > nav:not(#menu):has(.burger) {
+  padding-inline-end:calc(var(--art-contents-end) + var(--art-contents-offset));
+}
 body.apple-archive #menu[data-art-menu-accordion] {
-  padding:clamp(10px,4dvh,52px) max(clamp(16px,5vw,56px),env(safe-area-inset-right))
-    max(clamp(12px,4dvh,52px),env(safe-area-inset-bottom)) max(clamp(16px,5vw,56px),env(safe-area-inset-left));
+  /* The viewport-sized reading track already reserves the trailing gutter.
+     Native scrollbars may occupy that gutter without shifting the arrows. */
+  padding:clamp(10px,4dvh,52px) 0
+    max(clamp(12px,4dvh,52px),env(safe-area-inset-bottom)) var(--art-contents-start);
   text-align:left;
   scroll-padding-block:12px;
 }
 body.apple-archive #menu[data-art-menu-accordion] .mwrap {
   display:block;
-  width:min(100%,44rem);
+  width:min(var(--art-contents-fit),var(--art-contents-width));
   max-width:none;
   max-height:none;
-  margin-inline:auto;
+  margin-inline:var(--art-contents-offset) 0;
+  /* The desktop overlay centers grid items by default. This item already
+     has the complete viewport-relative inline offset, so do not center it twice. */
+  justify-self:start;
   overflow:visible;
   text-align:left;
 }
@@ -7984,13 +8001,14 @@ body.apple-archive #menu[data-art-menu-accordion] .art-menu-group {
   border-block-end:1px solid var(--art-hairline,rgba(175,196,217,.24));
 }
 body.apple-archive #menu[data-art-menu-accordion] .art-menu-heading {
+  position:relative;
   display:flex;
   align-items:center;
   justify-content:flex-start;
   gap:10px;
   min-height:clamp(51px,8.5dvh,76px);
   margin:0;
-  padding:8px 4px;
+  padding:8px var(--art-contents-control) 8px 4px;
   color:var(--art-gold,#DCC56B);
   font-size:clamp(1.03rem,.75vw + .92rem,1.35rem);
   font-weight:580;
@@ -8015,17 +8033,17 @@ body.apple-archive #menu[data-art-menu-accordion] .art-menu-group:nth-of-type(2)
 body.apple-archive #menu[data-art-menu-accordion] .art-menu-group:nth-of-type(3) {--art-menu-glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 4.2C6.5 3.3 4.2 3.1 2 3.8v8.1c2.2-.7 4.5-.5 6 .5 1.5-1 3.8-1.2 6-.5V3.8c-2.2-.7-4.5-.5-6 .4Zm0 0v8.2'/%3E%3C/svg%3E");}
 body.apple-archive #menu[data-art-menu-accordion] .art-menu-heading::after {
   content:"";
-  display:block;
-  width:.5rem;
-  height:.5rem;
-  margin-inline-start:auto;
-  margin-inline-end:.3rem;
+  position:absolute;
+  box-sizing:border-box;
+  inline-size:.5rem;
+  block-size:.5rem;
+  inset-block-start:50%;
+  inset-inline-end:calc((var(--art-contents-control) - .5rem) / 2);
   border-block-end:1px solid currentColor;
   border-inline-end:1px solid currentColor;
-  flex:0 0 auto;
-  transform:rotate(45deg);
+  transform:translateY(-50%) rotate(45deg);
 }
-body.apple-archive #menu[data-art-menu-accordion] .art-menu-group[open]>.art-menu-heading::after {transform:rotate(225deg);}
+body.apple-archive #menu[data-art-menu-accordion] .art-menu-group[open]>.art-menu-heading::after {transform:translateY(-50%) rotate(225deg);}
 body.apple-archive #menu[data-art-menu-accordion] .art-menu-submenu {
   padding:0 clamp(10px,3vw,26px) clamp(9px,1.5dvh,20px) 24px;
   text-align:left;

@@ -80,9 +80,12 @@
       ]
     },
     {
-      "url": "https://budapest.artineris.com/en/artists/?codice=FMRAXT",
+      "url": null,
       "status": 200,
-      "finalUrl": "https://budapest.artineris.com/en/artists/?codice=FMRAXT",
+      "finalUrl": null,
+      "historicalProfileIdentifier": "FMRAXT",
+      "historicalResult": "Original Budapest Artineris profile observed at this historical check",
+      "replacementAfter404": "https://www.banhalmi.art/writing.html#budapest-artineris",
       "https": true,
       "title": [
         "BANHALMI @ Budapest Artineris"
