@@ -23,7 +23,13 @@ for (const book of books) {
     assert.ok((section.match(/<h3>/g) || []).length >= 3, pathname + ': too few thematic sub-sections');
     assert.ok((section.match(/<p\b/g) || []).length >= 5, pathname + ': missing explanatory paragraphs');
     assert.ok(section.includes(book.period), pathname + ': oeuvre period absent');
-    assert.ok(section.includes(book.evidence), pathname + ': cited source is absent');
+    if (book.slug === 'meses-konyv') {
+      assert.ok(section.includes('href="#book-source"'), pathname + ': dossier must still cite the edition source');
+      assert.ok(html.includes('id="book-source" class="btn-link" href="https://' + book.evidence + '"'), pathname + ': edition source must be beside the cover');
+      assert.equal(html.split('href="https://' + book.evidence + '"').length - 1, 1, pathname + ': repeated external edition link');
+    } else {
+      assert.ok(section.includes(book.evidence), pathname + ': cited source is absent');
+    }
     assert.ok(section.includes('rel="noopener noreferrer"'), pathname + ': sourced external links must be safe');
     assert.ok(html.includes('rel="canonical"'), pathname + ': canonical must be preserved');
     assert.ok(html.includes('hreflang="en"') && html.includes('hreflang="hu-HU"') && html.includes('hreflang="de-AT"'), pathname + ': three-way hreflang parity must survive');

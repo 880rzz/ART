@@ -245,6 +245,8 @@ box-shadow:0 24px 60px rgba(0,0,0,.45)}
 filter:none}
 .book-lead .book-cover figure:hover img{transform:scale(1.04)}
 .book-lead .book-text>*:first-child{margin-top:0}
+.art-reading-action>a{display:inline-flex;align-items:center;min-height:44px}
+.art-reading-action>.label{display:block}
 @media(max-width:860px){.book-lead{grid-template-columns:1fr;gap:2rem}
 .book-lead .book-cover{position:static;max-width:280px;margin:0 auto}}
 .intro .lead{margin-left:auto;margin-right:auto;text-align:center;font-size:1.3125rem}
@@ -321,6 +323,7 @@ border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#f
 font-size:1.3rem;cursor:pointer;display:grid;place-items:center;}
 #lb .lb-nav:hover{background:rgba(255,255,255,.13)}
 #lb .lb-prev{left:1.6rem}#lb .lb-next{right:1.6rem}
+#lb :is(.lb-close,.lb-nav):focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media(max-width:700px){#lb .lb-nav{width:44px;height:44px}#lb .lb-prev{left:.6rem}#lb .lb-next{right:.6rem}}
 /* CONSENT
    Stack above the floating Contact dock (z-index 2147483000) so cookie CTAs
