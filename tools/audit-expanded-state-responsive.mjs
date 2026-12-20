@@ -19,6 +19,29 @@ for(const width of widths){
   for(const pathname of pages){
     const page=await ctx.newPage();
     try{await page.goto(new URL(pathname,base).href,{waitUntil:'domcontentloaded',timeout:30000});await page.waitForTimeout(120)}catch(e){failures.push(`${width}px ${pathname}: navigation ${e.message}`);await page.close();continue}
+    if((width===390||width===1440)&&['/','/hu/','/de-at/'].includes(pathname)){
+      try{
+        const opener=page.locator('.collage figure[tabindex="0"]').first();
+        const close=page.locator('#lb.open .lb-close');
+        const restored=()=>opener.evaluate(el=>document.activeElement===el);
+        await opener.press('Enter');
+        await close.waitFor({state:'visible',timeout:3500});
+        const state=await close.evaluate(el=>{
+          const rect=el.getBoundingClientRect();
+          const hit=document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
+          return {focus:document.activeElement===el,bg:document.querySelector('main').inert,
+            hit:el.contains(hit),target:rect.width>=44&&rect.height>=44};
+        });
+        if(!Object.values(state).every(Boolean))throw Error('lightbox focus, background, or uncovered 44px close control '+JSON.stringify(state));
+        await page.keyboard.press('Shift+Tab');
+        if(await page.locator('#lb .lb-next:focus').count()!==1)throw Error('reverse Tab escaped from lightbox');
+        await page.keyboard.press('Escape');
+        if(!await restored()||await page.locator('main[inert]').count())throw Error('Escape did not restore opener and background');
+        await opener.press('Space');
+        await close.click({timeout:3500});
+        if(!await restored())throw Error('pointer close did not restore opener');
+      }catch(error){failures.push(`${width}px ${pathname}: ${error.message}`);}
+    }
     const count=await page.locator('main details, footer details').count();
     if(!count){await page.close();continue}
     if(width===390)expandedPages++;
