@@ -7987,6 +7987,9 @@ body.apple-archive #menu[data-art-menu-accordion] .mwrap {
   max-width:none;
   max-height:none;
   margin-inline:var(--art-contents-offset) 0;
+  /* The desktop overlay centers grid items by default. This item already
+     has the complete viewport-relative inline offset, so do not center it twice. */
+  justify-self:start;
   overflow:visible;
   text-align:left;
 }

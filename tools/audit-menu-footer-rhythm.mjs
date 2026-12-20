@@ -8,14 +8,19 @@ const browser=await chromium.launch();const failures=[];let states=0;
 function controlAxisMisaligned(){
  const close=document.querySelector('body>nav:not(#menu) .burger[aria-expanded="true"]');
  const headings=[...document.querySelectorAll('#menu .art-menu-heading')];
- if(!close||headings.length!==3)return true;
+ if(!close||headings.length!==3)return {missingClose:!close,headingCount:headings.length};
  const box=close.getBoundingClientRect();
  const center=box.right-box.width/2;
- return box.width<44||box.height<44||headings.some(heading=>{
+ const arrows=headings.map(heading=>{
   const arrow=getComputedStyle(heading,'::after');
   const x=heading.getBoundingClientRect().right-parseFloat(arrow.right)-parseFloat(arrow.width)/2;
-  return arrow.position!=='absolute'||!Number.isFinite(x)||Math.abs(x-center)>1;
+  return {x,position:arrow.position};
  });
+ if(box.width>=44&&box.height>=44&&arrows.every(({x,position})=>position==='absolute'&&Number.isFinite(x)&&Math.abs(x-center)<=1))return null;
+ const menu=document.querySelector('#menu');
+ const wrap=menu?.querySelector('.mwrap');
+ const nav=close.closest('nav');
+ return {closeX:center,closeWidth:box.width,closeHeight:box.height,arrows,menuDisplay:getComputedStyle(menu).display,wrapLeft:wrap?.getBoundingClientRect().left,wrapInlineAlignment:wrap&&getComputedStyle(wrap).justifySelf,headerPaddingRight:getComputedStyle(nav).paddingRight};
 }
 for(const width of widths){
  const page=await browser.newPage({viewport:{width,height:844}});
@@ -57,12 +62,13 @@ for(const width of widths){
    }
    return issues;
   });
-  if(misaligned)issues.push('Menu Close and the three disclosure arrows do not share the same column');
+  if(misaligned)issues.push('Menu Close and the three disclosure arrows do not share the same column: '+JSON.stringify(misaligned));
   if(['/','/hu/','/de-at/','/exhibitions/euforia.html','/hu/exhibitions/euforia.html','/de-at/exhibitions/euforia.html'].includes(route)){
    const groups=page.locator('#menu .art-menu-group');
    await groups.nth(0).locator('summary').press('Enter');
    if(!await groups.nth(0).evaluate(group=>group.open))issues.push('Archive menu group did not open by keyboard');
-   if(await page.evaluate(controlAxisMisaligned))issues.push('Open disclosure arrow moved off the Close axis');
+   const openMisalignment=await page.evaluate(controlAxisMisaligned);
+   if(openMisalignment)issues.push('Open disclosure arrow moved off the Close axis: '+JSON.stringify(openMisalignment));
    if(!await groups.nth(0).locator('.m-desc').first().isVisible())issues.push('Opened menu does not expose its descriptions');
    if(await groups.nth(1).locator('.m-desc').first().isVisible())issues.push('Closed menu exposes its descriptions');
    issues.push(...await groups.nth(0).evaluate(group=>{
@@ -161,7 +167,8 @@ for(const route of ['/','/hu/','/de-at/']){
   return {fit:groups.every(g=>g.getBoundingClientRect().bottom<=bounds.bottom+1),x:element.scrollWidth-element.clientWidth,first:document.activeElement===groups[0]};
  });
  if(!geometry.fit||geometry.x>1||!geometry.first)failures.push({width:320,route,issue:'Collapsed menu does not fit a short phone, or keyboard focus missed the first heading'});
- if(await page.evaluate(controlAxisMisaligned))failures.push({width:320,route,issue:'Close and disclosure arrows are not aligned on a short phone'});
+ const shortMisalignment=await page.evaluate(controlAxisMisaligned);
+ if(shortMisalignment)failures.push({width:320,route,issue:'Close and disclosure arrows are not aligned on a short phone: '+JSON.stringify(shortMisalignment)});
  // Production projects bare mail links into a reveal button plus a hidden
  // address. Prove the trap visits the actual terminal stop in both states.
  const entryUrl=page.url();
