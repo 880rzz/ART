@@ -7965,25 +7965,28 @@ body.apple-archive a[data-art-contact-value] { overflow-wrap:anywhere; }
 body.apple-archive {
   --art-contents-width:44rem;
   --art-contents-start:max(clamp(16px,5vw,56px),env(safe-area-inset-left));
-  --art-contents-end:max(clamp(16px,5vw,56px),env(safe-area-inset-right));
+  --art-contents-end:max(clamp(20px,5vw,56px),env(safe-area-inset-right));
   --art-contents-control:44px;
+  --art-contents-fit:calc(100vw - var(--art-contents-start) - var(--art-contents-end));
+  --art-contents-offset:max(0px,calc((var(--art-contents-fit) - var(--art-contents-width)) / 2));
 }
 body.apple-archive.menu-open > nav:not(#menu):has(.burger) {
-  /* Right edge of the same centered track, even with asymmetric safe areas. */
-  padding-inline-end:max(var(--art-contents-end),calc((100% - var(--art-contents-width) - var(--art-contents-start) + var(--art-contents-end)) / 2));
+  padding-inline-end:calc(var(--art-contents-end) + var(--art-contents-offset));
 }
 body.apple-archive #menu[data-art-menu-accordion] {
-  padding:clamp(10px,4dvh,52px) var(--art-contents-end)
+  /* The viewport-sized reading track already reserves the trailing gutter.
+     Native scrollbars may occupy that gutter without shifting the arrows. */
+  padding:clamp(10px,4dvh,52px) 0
     max(clamp(12px,4dvh,52px),env(safe-area-inset-bottom)) var(--art-contents-start);
   text-align:left;
   scroll-padding-block:12px;
 }
 body.apple-archive #menu[data-art-menu-accordion] .mwrap {
   display:block;
-  width:min(100%,var(--art-contents-width));
+  width:min(var(--art-contents-fit),var(--art-contents-width));
   max-width:none;
   max-height:none;
-  margin-inline:auto;
+  margin-inline:var(--art-contents-offset) 0;
   overflow:visible;
   text-align:left;
 }
