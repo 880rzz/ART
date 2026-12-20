@@ -28,7 +28,8 @@
       {
         "name": "Budapest Artineris",
         "relationshipType": "accepted contemporary-art participant / artist profile",
-        "canonicalSource": "https://budapest.artineris.com/en/artists/?codice=FMRAXT",
+        "canonicalSource": "https://www.banhalmi.art/writing.html#budapest-artineris",
+        "historicalProfileIdentifier": "FMRAXT",
         "secondarySource": "https://www.banhalmi.art/artineris-evidence.json",
         "role": "curated contemporary-art network participation and Budapest artistic-scene visibility"
       }

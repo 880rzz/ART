@@ -3193,7 +3193,7 @@
     },
     {
       "sourceId": "artineris-artist-profile-2026",
-      "url": "https://budapest.artineris.com/en/artists/?codice=FMRAXT",
+      "url": "https://www.banhalmi.art/writing.html#budapest-artineris",
       "sourceType": "artistic-affiliation",
       "language": "en",
       "supports": [
@@ -3207,8 +3207,8 @@
         "external-artist-profile",
         "event-participation"
       ],
-      "authority": "external-program-platform",
-      "quality": "exact-participant-profile-url",
+      "authority": "first-party-archive-of-external-admission",
+      "quality": "documented-external-admission-and-historical-profile",
       "provenance": [
         "owner-supplied-exact-url",
         "artineris-evidence-registry",
@@ -3219,11 +3219,13 @@
       ],
       "verification": {
         "status": "corroborated-by-public-program",
-        "lastChecked": "2026-09-23",
-        "finalUrl": "https://budapest.artineris.com/en/artists/?codice=FMRAXT",
-        "httpStatus": null
+        "lastChecked": "2026-12-20",
+        "finalUrl": "https://www.banhalmi.art/writing.html#budapest-artineris",
+        "httpStatus": 200,
+        "originalProfileHttpStatus": 404
       },
-      "catalogueNumber": "BAS-0111"
+      "catalogueNumber": "BAS-0111",
+      "historicalProfileIdentifier": "FMRAXT"
     },
     {
       "sourceId": "press-the-mens-dream-new-york-today-2022",
