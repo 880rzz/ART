@@ -29,8 +29,11 @@ for(const width of widths){
         const state=await close.evaluate(el=>{
           const rect=el.getBoundingClientRect();
           const hit=document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
+          // Background inert changes hit testing, not paint order; check both.
+          const layer=node=>node?Number(getComputedStyle(node).zIndex)||0:0;
+          const aboveChrome=layer(el.closest('#lb'))>Math.max(layer(document.querySelector('body>nav')),layer(document.querySelector('#consent')));
           return {focus:document.activeElement===el,bg:document.querySelector('main').inert,
-            hit:el.contains(hit),target:rect.width>=44&&rect.height>=44};
+            hit:el.contains(hit),aboveChrome,target:rect.width>=44&&rect.height>=44};
         });
         if(!Object.values(state).every(Boolean))throw Error('lightbox focus, background, or uncovered 44px close control '+JSON.stringify(state));
         await page.keyboard.press('Shift+Tab');
