@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import './audit-video-posters.mjs';
 const root=path.resolve(process.env.AUDIT_SITE_DIR||'.');
 const evidence=JSON.parse(fs.readFileSync(path.join(root,'data/video-evidence.json'),'utf8'));
 const byId=new Map(evidence.videos.map(v=>[v.id,v]));

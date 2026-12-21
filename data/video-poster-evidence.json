@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "scope": "Poster images only. No rights claim for the underlying films. Unapproved covers stay neutral until existing click-to-load playback.",
+  "posters": [
+    {
+      "id": "0-snau_-Rlo",
+      "file": "/assets/img/video/0-snau_-Rlo.jpg",
+      "source": "https://i.ytimg.com/vi/0-snau_-Rlo/mqdefault.jpg",
+      "width": 320,
+      "height": 180,
+      "bytes": 7756,
+      "sha256": "e1f3b5e4275b9c3b48a71abf432a5475d05f16cc55d63b14fa8c450898d0892b",
+      "coverBasis": "artist-channel-and-cover-review"
+    },
+    {
+      "id": "3jmljUgMxSk",
+      "file": "/assets/img/video/3jmljUgMxSk.jpg",
+      "source": "https://i.ytimg.com/vi/3jmljUgMxSk/mqdefault.jpg",
+      "width": 320,
+      "height": 180,
+      "bytes": 7765,
+      "sha256": "32ac0f6b444dd321ebd2d0ad03f4000f1ac1976bab023082a789e01d24b3ae2d",
+      "coverBasis": "artist-channel-and-cover-review"
+    },
+    {
+      "id": "5ylseh-rduo",
+      "file": "/assets/img/video/5ylseh-rduo.jpg",
+      "source": "https://i.ytimg.com/vi/5ylseh-rduo/mqdefault.jpg",
+      "width": 320,
+      "height": 180,
+      "bytes": 7788,
+      "sha256": "ff119df26980395b5a5ac626933f53f71b7676d208b78e139dd8ff2c9e25f763",
+      "coverBasis": "artist-channel-and-cover-review"
+    },
+    {
+      "id": "8mopSA5P-fs",
+      "file": "/assets/img/video/8mopSA5P-fs.jpg",
+      "source": "https://i.ytimg.com/vi/8mopSA5P-fs/mqdefault.jpg",
+      "width": 320,
+      "height": 180,
+      "bytes": 7633,
+      "sha256": "0481b47bb4f023ede34248e8e02d25eaf1870a34ad11d25a5542bffb475c95e6",
+      "coverBasis": "artist-channel-and-cover-review"
+    },
+    {
+      "id": "9SFMwYpgr8A",
+      "file": "/assets/img/video/9SFMwYpgr8A.jpg",
+      "source": "https://i.ytimg.com/vi/9SFMwYpgr8A/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720,
+      "bytes": 57602,
+      "sha256": "3bfb17a25150080b0b80a5e90591fc290638c728c7cdb67ea14158d6b56f073a",
+      "coverBasis": "artist-channel-and-cover-review"
+    },
+    {
+      "id": "AfK29ELPWBY",
+      "file": "/assets/img/video/AfK29ELPWBY.jpg",
+      "source": "https://i.ytimg.com/vi/AfK29ELPWBY/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720,
+      "bytes": 51017,
+      "sha256": "afa5f259fe80e6ef373187afd5f96d19af0968d8e653551cde0385680ef4162e",
+      "coverBasis": "artist-channel-and-cover-review"
+    },
+    {
+      "id": "Fv3J_l8Mp_I",
+      "file": "/assets/img/video/Fv3J_l8Mp_I.jpg",
+      "source": "https://i.ytimg.com/vi/Fv3J_l8Mp_I/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720,
+      "bytes": 48417,
+      "sha256": "9109a011e076e1d495c0cdc63732596d1d62b03e948756438bc171d445e3dfc7",
+      "coverBasis": "artist-channel-and-cover-review"
+    },
+    {
+      "id": "KAhKsLnSO_c",
+      "file": "/assets/img/video/KAhKsLnSO_c.jpg",
+      "source": "https://i.ytimg.com/vi/KAhKsLnSO_c/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720,
+      "bytes": 52289,
+      "sha256": "ab78fda9e47df6708b5e3ddfa7a8c2e398f364206a1e957911e7ef1925c5fbc0",
+      "coverBasis": "artist-channel-and-cover-review"
+    },
+    {
+      "id": "LT3W4Ck7Fbg",
+      "file": "/assets/img/video/LT3W4Ck7Fbg.jpg",
+      "source": "https://i.ytimg.com/vi/LT3W4Ck7Fbg/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720,
+      "bytes": 22321,
+      "sha256": "3aaffe84195e7696892fc7f3d5f56e2380842995afd480de6429c605af638b7c",
+      "coverBasis": "artist-channel-and-cover-review"
+    },
+    {
+      "id": "Q9vXitVpo7Y",
+      "file": "/assets/img/video/Q9vXitVpo7Y.jpg",
+      "source": "https://i.ytimg.com/vi/Q9vXitVpo7Y/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720,
+      "bytes": 57414,
+      "sha256": "39210df87813eb05fba26108b53425feba64b788f90f9bdc0ace7fddd16fcbab",
+      "coverBasis": "artist-channel-and-cover-review"
+    },
+    {
+      "id": "XI5WavAwFOY",
+      "file": "/assets/img/video/XI5WavAwFOY.jpg",
+      "source": "https://i.ytimg.com/vi/XI5WavAwFOY/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720,
+      "bytes": 54311,
+      "sha256": "b1119c6bdc0e5e14034fbb48d1eb80e5d50ba77fedd0f2115b758efb3a679dad",
+      "coverBasis": "artist-channel-and-cover-review"
+    },
+    {
+      "id": "beVLw0zzKNM",
+      "file": "/assets/img/video/beVLw0zzKNM.jpg",
+      "source": "https://i.ytimg.com/vi/beVLw0zzKNM/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720,
+      "bytes": 52800,
+      "sha256": "9632361c750ccffce680b4f469c2fffb9c6fc87a1e59c813c52b1e1a315062cf",
+      "coverBasis": "artist-channel-and-cover-review"
+    },
+    {
+      "id": "cCylPUNJbzU",
+      "file": "/assets/img/video/cCylPUNJbzU.jpg",
+      "source": "https://i.ytimg.com/vi/cCylPUNJbzU/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720,
+      "bytes": 53141,
+      "sha256": "3fd3d071523286a6f412d7b34ddaf5398891f90cc3dc3e2edbc850bcd4ee001a",
+      "coverBasis": "artist-channel-and-cover-review"
+    },
+    {
+      "id": "ch66zZp4--w",
+      "file": "/assets/img/video/ch66zZp4--w.jpg",
+      "source": "https://i.ytimg.com/vi/ch66zZp4--w/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720,
+      "bytes": 48369,
+      "sha256": "3150a5b22eb249bd5f6f4e89e1c4d7ea7b74df4be2ae8c2d1d8a463b7a8968bd",
+      "coverBasis": "artist-channel-and-cover-review"
+    },
+    {
+      "id": "cuPzuMSXxMc",
+      "file": "/assets/img/video/cuPzuMSXxMc.jpg",
+      "source": "https://i.ytimg.com/vi/cuPzuMSXxMc/mqdefault.jpg",
+      "width": 320,
+      "height": 180,
+      "bytes": 7991,
+      "sha256": "fc5d67bab07f561bcd61d86dce2e1a2a25f1ee967f5bf3d87a971f3ca78ac087",
+      "coverBasis": "artist-channel-and-cover-review"
+    },
+    {
+      "id": "dDfbT7JlDi4",
+      "file": "/assets/img/video/dDfbT7JlDi4.jpg",
+      "source": "https://i.ytimg.com/vi/dDfbT7JlDi4/mqdefault.jpg",
+      "width": 320,
+      "height": 180,
+      "bytes": 7509,
+      "sha256": "4b802541a5d7d0851f572b822eccc511a03a0afda0f9825d5493305de5448b31",
+      "coverBasis": "artist-channel-and-cover-review"
+    },
+    {
+      "id": "emvkvn4kKr8",
+      "file": "/assets/img/video/emvkvn4kKr8.jpg",
+      "source": "https://i.ytimg.com/vi/emvkvn4kKr8/mqdefault.jpg",
+      "width": 320,
+      "height": 180,
+      "bytes": 7679,
+      "sha256": "9d6554c35c4718737b45652cbd479e7c6631c591e6c54646c9b64b3387e856fa",
+      "coverBasis": "artist-channel-and-cover-review"
+    },
+    {
+      "id": "i8v_7xEp_go",
+      "file": "/assets/img/video/i8v_7xEp_go.jpg",
+      "source": "https://i.ytimg.com/vi/i8v_7xEp_go/mqdefault.jpg",
+      "width": 320,
+      "height": 180,
+      "bytes": 7310,
+      "sha256": "bc7afa7d06d40dd7b7ef0b6f22541f18c2e2c775a08818cef512f6f57622e816",
+      "coverBasis": "artist-channel-and-cover-review"
+    },
+    {
+      "id": "npJ6YeYxQ64",
+      "file": "/assets/img/video/npJ6YeYxQ64.jpg",
+      "source": "https://i.ytimg.com/vi/npJ6YeYxQ64/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720,
+      "bytes": 50449,
+      "sha256": "9e3a9c9da9f3730415a8a404321fd88cfb0d775d1393f42e089fda332f503242",
+      "coverBasis": "existing-archive-original"
+    },
+    {
+      "id": "nyKyRWrtn7Q",
+      "file": "/assets/img/video/nyKyRWrtn7Q.jpg",
+      "source": "https://i.ytimg.com/vi/nyKyRWrtn7Q/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720,
+      "bytes": 51372,
+      "sha256": "14d6d6630f0df4907921ad2c1fc927e86fb70aa394ad20c8e0069f41d52ad0e4",
+      "coverBasis": "artist-channel-and-cover-review"
+    },
+    {
+      "id": "rkSlrX6kEyg",
+      "file": "/assets/img/video/rkSlrX6kEyg.jpg",
+      "source": "https://i.ytimg.com/vi/rkSlrX6kEyg/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720,
+      "bytes": 53576,
+      "sha256": "8a303eddcf8c32dd477b4c9deef7fa3c7dd3793eb4f3591417a595af68caef37",
+      "coverBasis": "artist-channel-and-cover-review"
+    },
+    {
+      "id": "xmZXqdL82-U",
+      "file": "/assets/img/video/xmZXqdL82-U.jpg",
+      "source": "https://i.ytimg.com/vi/xmZXqdL82-U/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720,
+      "bytes": 54475,
+      "sha256": "06ade9f0aaac8baf9de3d5de3b588577974afd0b42afdffac7ba0f2b68e77013",
+      "coverBasis": "artist-channel-and-cover-review"
+    },
+    {
+      "id": "zCHkRlv-ZB0",
+      "file": "/assets/img/video/zCHkRlv-ZB0.jpg",
+      "source": "https://i.ytimg.com/vi/zCHkRlv-ZB0/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720,
+      "bytes": 53260,
+      "sha256": "a3ce8228fdc6e00eeed03bfcd20f05b2aa847c7aaa87253b896b47b7c56d1ee5",
+      "coverBasis": "artist-channel-and-cover-review"
+    },
+    {
+      "id": "c-C5g2l_gLE",
+      "file": "/assets/img/video/c-C5g2l_gLE.jpg",
+      "source": "https://i.ytimg.com/vi/c-C5g2l_gLE/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720,
+      "bytes": 112423,
+      "sha256": "5b7aebdf244d8474214bc6c2caac7c4d0c263a25e5108ec0b81e67f22f482f64",
+      "coverBasis": "owner-confirmed-touch-studio"
+    },
+    {
+      "id": "cGXUqKWcRFY",
+      "file": "/assets/img/video/cGXUqKWcRFY.jpg",
+      "source": "https://i.ytimg.com/vi/cGXUqKWcRFY/maxresdefault.jpg",
+      "width": 1280,
+      "height": 720,
+      "bytes": 81586,
+      "sha256": "335139c450f7c4bcd601493073626440559b8ad36521ee2ffd1461a4cd007ff2",
+      "coverBasis": "owner-confirmed-touch-studio"
+    }
+  ],
+  "neutral": {
+    "3e4kUT4n-bo": "external-uploader",
+    "Qx5GJ5LRpDc": "external-uploader",
+    "ZzZj0ompifI": "external-uploader",
+    "cv4ylqkvNo4": "external-uploader",
+    "k4aVodT_ARk": "external-uploader",
+    "8w3biR5ejhM": "unlicensed-broadcaster-still",
+    "u21fKNfJguA": "unlicensed-broadcaster-still",
+    "9Yh-yyxt14I": "sensitive-book-cover-outside-age-gate",
+    "list:PLwsdxt-KFeDhA24FWl5IOWV6WRj8uFtfA": "playlist"
+  }
+}

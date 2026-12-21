@@ -446,6 +446,30 @@
 
 /* ART-CONTEXTUAL-VIDEO-V1: click-to-load, no YouTube request before consent */
 (function(){
+  /* First-party poster assets for reviewed, individually identified ART films.
+   Publishing a thumbnail does not claim rights to the underlying video. */
+  var contextualPosterIds=new Set(["0-snau_-Rlo", "3jmljUgMxSk", "5ylseh-rduo", "8mopSA5P-fs", "9SFMwYpgr8A", "AfK29ELPWBY", "Fv3J_l8Mp_I", "KAhKsLnSO_c", "LT3W4Ck7Fbg", "Q9vXitVpo7Y", "XI5WavAwFOY", "beVLw0zzKNM", "cCylPUNJbzU", "ch66zZp4--w", "cuPzuMSXxMc", "dDfbT7JlDi4", "emvkvn4kKr8", "i8v_7xEp_go", "npJ6YeYxQ64", "nyKyRWrtn7Q", "rkSlrX6kEyg", "xmZXqdL82-U", "zCHkRlv-ZB0", "c-C5g2l_gLE", "cGXUqKWcRFY"]);
+  var contextualPosterObserver;
+  function showContextualPoster(frame){
+    if(!frame.querySelector('button'))return;
+    frame.style.backgroundImage='url("/assets/img/video/'+frame.dataset.contextualPoster+'.jpg")';
+    frame.style.backgroundPosition='center';
+    frame.style.backgroundSize='contain';
+    frame.style.backgroundRepeat='no-repeat';
+  }
+  function bindContextualPoster(frame,id){
+    if(!contextualPosterIds.has(id))return;
+    frame.dataset.contextualPoster=id;
+    if(!('IntersectionObserver' in window)){showContextualPoster(frame);return}
+    if(!contextualPosterObserver)contextualPosterObserver=new IntersectionObserver(function(entries,observer){
+      entries.forEach(function(entry){
+        if(!entry.isIntersecting)return;
+        observer.unobserve(entry.target);
+        showContextualPoster(entry.target);
+      });
+    },{rootMargin:'240px 0px'});
+    contextualPosterObserver.observe(frame);
+  }
   function init(){
     var main=document.querySelector('main');if(!main)return;
     var lang=document.documentElement.lang||'en';
@@ -467,6 +491,7 @@
       frame.appendChild(button);fig.appendChild(frame);
       var cap=document.createElement('figcaption');cap.textContent=a.textContent.trim()+' — '+labels[2];fig.appendChild(cap);
       if(parent.tagName==='LI')parent.appendChild(fig);else parent.insertAdjacentElement('afterend',fig);
+      if(id)bindContextualPoster(frame,id);
     });
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
