@@ -5,6 +5,7 @@ import { chromium } from 'playwright';
 const base=(process.env.AUDIT_BASE_URL||'http://127.0.0.1:4173').replace(/\/$/,'');
 const root=path.resolve(process.env.AUDIT_SITE_DIR||'_site');
 const widths=[375,390,621,768,1024,1180,1280,1440,1600,1920,2560,3840];
+const posterIds=new Set(JSON.parse(fs.readFileSync(path.join(root,'data/video-poster-evidence.json'),'utf8')).posters.map(p=>p.id));
 const routes=[];
 function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){if(['.git','node_modules','_site'].includes(e.name))continue;const f=path.join(d,e.name);if(e.isDirectory())walk(f);else if(e.name.endsWith('.html')){const h=fs.readFileSync(f,'utf8');if(h.includes('"@type":"VideoObject"')&&/<main\b/i.test(h))routes.push('/'+path.relative(root,f).replaceAll(path.sep,'/'))}}}
 walk(root);assert.equal(routes.length,54);
@@ -50,7 +51,7 @@ for(const width of widths){
   await p.route(/https:\/\/(?:www\.)?youtube-nocookie\.com\/embed\//,r=>r.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Player request probe</title><button>Playback probe</button>'}));
   await navigateWithTransientRetry(p,route);
   await p.locator('.art-video').first().waitFor({state:'attached',timeout:10000}).catch(()=>{});
-  const geometry=await p.evaluate(()=>{const nodes=[...document.querySelectorAll('.art-video')],visible=e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0;return {ids:nodes.map(e=>e.dataset.videoId),frames:document.querySelectorAll('iframe[src*="youtube"]').length,overflow:document.documentElement.scrollWidth-innerWidth,boxes:nodes.filter(visible).map(e=>{const f=e.querySelector('.art-video__frame'),b=f.getBoundingClientRect(),button=f.querySelector('button'),br=button?.getBoundingClientRect();return {id:e.dataset.videoId,ratio:b.width/b.height,left:b.left,right:b.right,target:br?.height,label:button?.getAttribute('aria-label'),text:button?.textContent}})}});
+  const geometry=await p.evaluate(()=>{const nodes=[...document.querySelectorAll('.art-video')],visible=e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0;return {ids:nodes.map(e=>e.dataset.videoId),posters:nodes.map(e=>[e.dataset.videoId,e.querySelector('.art-video__frame').dataset.contextualPoster||null]),frames:document.querySelectorAll('iframe[src*="youtube"]').length,overflow:document.documentElement.scrollWidth-innerWidth,boxes:nodes.filter(visible).map(e=>{const f=e.querySelector('.art-video__frame'),b=f.getBoundingClientRect(),button=f.querySelector('button'),br=button?.getBoundingClientRect();return {id:e.dataset.videoId,ratio:b.width/b.height,left:b.left,right:b.right,target:br?.height,label:button?.getAttribute('aria-label'),text:button?.textContent}})}});
   // Focused Ébredés regression: the requested 2022 reflection film must actually
   // render between the first narrative and the following nude-art chapter.
   if(route.endsWith('/exhibitions/ebredes.html')){
@@ -62,6 +63,7 @@ for(const width of widths){
    });
    assert.ok(inPlace,route+': requested film is not placed before the next chapter');
   }
+  for(const [id,poster] of geometry.posters)assert.equal(poster,posterIds.has(id)?id:null,route+': displayed poster must be specific to the approved video');
   assert.equal(new Set(geometry.ids).size,geometry.ids.length,'duplicate video player');assert.equal(geometry.frames,0,'pre-click iframe');assert.ok(geometry.overflow<=1,'horizontal overflow');assert.ok(geometry.ids.length>0,'video player missing');
   for(const b of geometry.boxes){assert.ok(Math.abs(b.ratio-16/9)<0.025,`16:9 ${b.id}`);assert.ok(b.left>=-1&&b.right<=width+1,'video escapes viewport');assert.ok(b.target>=44,'video target height');assert.ok(b.label.includes(b.text.trim()),'accessible label mismatch')}
   assert.equal(requests.filter(u=>/youtube|youtu\.be|ytimg|googlevideo|googletagmanager|google-analytics|clarity\.ms/i.test(u)).length,0,'YouTube/analytics request before action');
