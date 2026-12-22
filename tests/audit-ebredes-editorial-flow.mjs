@@ -58,7 +58,8 @@ for(const path of pages){
   assert.equal(record.copyrightHolder['@id'],record.creator['@id']);
   assert.match(record.copyrightNotice,/All rights reserved\.$/);
   assert.equal(record.license,'https://www.banhalmiphotography.com/terms-conditions/');
-  assert.equal(record.acquireLicensePage,'https://www.banhalmiphotography.com/requestaquote/');
+  const ownerContact = 'https://www.banhalmi.art/' + (path.startsWith('hu/') ? 'hu/' : path.startsWith('de-at/') ? 'de-at/' : '') + '#contact';
+  assert.equal(record.acquireLicensePage, ownerContact);
   assert.equal(record.isFamilyFriendly,false);
  }
 
