@@ -6302,6 +6302,10 @@ body.apple-archive[data-archive-page="private-photography"] #service-choice > ar
   line-height:1.35;
 }
 
+
+/* ART lightbox keyboard focus: keep navigation above the consent and contact layers. */
+#lb :is(.lb-close,.lb-nav):focus-visible{outline:2px solid #fff;outline-offset:3px}
+
 /* APPLE-RESPONSIVE-CONTRACT-V1:START */
 /* Final museum/archive visual authority: Apple-like optical rhythm, explicit
    alignment semantics, stable blue surfaces and WCAG-safe text contrast. */
@@ -8159,6 +8163,3 @@ body.apple-archive #menu[data-art-menu-accordion] .art-menu-dismiss:focus {
 }
 
 /* APPLE-RESPONSIVE-CONTRACT-V1:END */
-
-/* ART lightbox keyboard focus: keep navigation above the consent and contact layers. */
-#lb :is(.lb-close,.lb-nav):focus-visible{outline:2px solid #fff;outline-offset:3px}
