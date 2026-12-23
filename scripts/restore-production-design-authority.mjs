@@ -3,6 +3,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { hardenMachineLayer } from './harden-machine-layer.mjs';
 import { hardenProductionArtifact } from './harden-production-artifact.mjs';
+import { hardenConsentArtifact, assertConsentRuntime } from './harden-art-consent-settings.mjs';
 
 const siteRoot = path.resolve(process.argv[2] || '_site');
 const sourceCssPath = path.resolve('assets/css/site.css');
@@ -69,6 +70,11 @@ function walk(dir) {
 walk(siteRoot);
 hardenMachineLayer(siteRoot);
 hardenProductionArtifact(siteRoot);
+const consentArtifact = hardenConsentArtifact(siteRoot);
+for(const rel of ['index.html','hu/index.html','de-at/index.html']) {
+  assertConsentRuntime(fs.readFileSync(path.join(siteRoot,rel),'utf8'));
+}
+console.log(`ART consent settings: ${consentArtifact.checked} documents checked; ${consentArtifact.updated} transformed; three locale withdrawal contracts passed.`);
 
 const protectedFiles = {
   'llms.txt': ['Q138482177', 'Bánhalmi Norbert founded HIPStudio', 'does not imply current ownership'],
