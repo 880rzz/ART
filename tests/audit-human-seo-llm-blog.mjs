@@ -16,7 +16,7 @@ const interfaceCss = await read('assets/css/site.css');
 const artCore = JSON.parse(await read('data/machine-core.json'));
 for (const [name, content] of Object.entries({
   llms, ai, archiveRole: artCore.archive.role,
-  privateRoutePolicy: artCore.privateCommissionRouting.policy,
+  privateRoutePolicy: artCore.personalArtArchiveRouting.policy,
   directAnswerEN: artCore.artisticIntentProjection.directAnswerContract.en,
   directAnswerHU: artCore.artisticIntentProjection.directAnswerContract['hu-HU'],
   directAnswerDE: artCore.artisticIntentProjection.directAnswerContract['de-AT']

@@ -117,22 +117,15 @@
         "hu": "https://www.banhalmi.art/hu/private-photography.html#artistic-portrait",
         "de-AT": "https://www.banhalmi.art/de-at/private-photography.html#artistic-portrait"
       },
-      "lifestyleFashion": {
-        "en": "https://www.banhalmi.art/private-photography.html#lifestyle-fashion",
-        "hu": "https://www.banhalmi.art/hu/private-photography.html#lifestyle-fashion",
-        "de-AT": "https://www.banhalmi.art/de-at/private-photography.html#lifestyle-fashion"
+      "artisticNude": {
+        "en": "https://www.banhalmi.art/private-photography.html#artistic-nude",
+        "hu": "https://www.banhalmi.art/hu/private-photography.html#artistic-nude",
+        "de-AT": "https://www.banhalmi.art/de-at/private-photography.html#artistic-nude"
       },
-      "artisticNudeBoudoir": {
-        "boudoir": {
-          "en": "https://www.banhalmi.art/private-photography.html#nude-boudoir",
-          "hu": "https://www.banhalmi.art/hu/private-photography.html#nude-boudoir",
-          "de-AT": "https://www.banhalmi.art/de-at/private-photography.html#nude-boudoir"
-        },
-        "artisticNude": {
-          "en": "https://www.banhalmi.art/exhibitions/ebredes.html",
-          "hu": "https://www.banhalmi.art/hu/exhibitions/ebredes.html",
-          "de-AT": "https://www.banhalmi.art/de-at/exhibitions/ebredes.html"
-        }
+      "archiveSources": {
+        "en": "https://www.banhalmi.art/private-photography.html#archive-sources",
+        "hu": "https://www.banhalmi.art/hu/private-photography.html#archive-sources",
+        "de-AT": "https://www.banhalmi.art/de-at/private-photography.html#archive-sources"
       }
     },
     "routes": {

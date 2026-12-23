@@ -72,8 +72,9 @@ for(const {locale,prefix,home} of variants){
 
  const privatePath=prefix+'private-photography.html';
  const page=fs.readFileSync(privatePath,'utf8');
- const openScope=locale==='en'?/any subject and style/i:locale==='hu-HU'?/bármilyen téma és stílus/i:/jedes Thema und jeden Stil/i;
- assert.match(page,openScope,locale+': personal ART must be open to any subject and style, not a single commercial category');
+ const archiveHeadings={en:['The person, the body and the photograph','Presence in the portrait','The body as an artistic subject','Works and related records'], 'hu-HU':['Az ember, a test és a fénykép','Az ember jelenléte a portréban','A test mint művészeti téma','Művek és dokumentumok'], 'de-AT':['Der Mensch, der Körper und die Fotografie','Menschliche Präsenz im Porträt','Der Körper als künstlerisches Thema','Werke und Dokumentation']}[locale];
+ assert.ok(archiveHeadings.every(heading=>page.includes('>'+heading+'</')),locale+': personal ART remains an archival reading journey, not a personal photography offer');
+ for(const id of ['artistic-portrait','artistic-nude','archive-sources'])assert.ok(page.includes('id="'+id+'"'),locale+': archival reading lane lost');
  assert.doesNotMatch(page.replace(/<script\b[\s\S]*?<\/script>/gi,''),/(?:EUR|HUF|€)\s*\d+/,locale+': ART personal/nude work must not publish package amounts');
  const nudePath=prefix+'exhibitions/ebredes.html';
  const nude=fs.readFileSync(nudePath,'utf8');

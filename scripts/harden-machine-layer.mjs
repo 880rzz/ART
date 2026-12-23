@@ -329,9 +329,12 @@ export function hardenMachineLayer(siteRoot = '_site') {
     role: 'artistic-authority',
     archiveRole: core.archive.role,
     artisticSpecialisms,
-    intentRoutingRule: core.intentRoutingRule || core.privateCommissionRouting?.policy || null,
-    privateCommissionRoutes: core.privateCommissionRouting?.routes || null,
-    artisticNudeRouting: core.privateCommissionRouting?.artisticNudeRoutes || core.artisticIntentProjection?.currentCommissionRoutes || null,
+    intentRoutingRule: core.intentRoutingRule || core.personalArtArchiveRouting?.policy || null,
+    personalArtArchiveRoutes: core.personalArtArchiveRouting.routes,
+    privateCommissionRoutes: core.personalArtArchiveRouting.routes,
+    deprecatedRouteKeys: { privateCommissionRoutes: "Deprecated field name. These are archival reading paths only; no booking, quotation, or private commission is available through them." },
+    personalArtArchiveThemes: core.personalArtArchiveRouting.visitorLanes,
+    artisticNudeRouting: core.personalArtArchiveRouting?.artisticNudeRoutes || core.artisticIntentProjection?.currentCommissionRoutes || null,
     artisticNudeAuthority: core.evidence.artisticNudeAuthority,
     artisticNudeRelated: core.evidence.artisticNudeRelated,
     artisticNudeDirectAnswers: artisticIntent.directAnswerContract,
@@ -355,8 +358,8 @@ export function hardenMachineLayer(siteRoot = '_site') {
     `- HU: ${artisticIntent.directAnswerContract['hu-HU']}`,
     `- DE: ${artisticIntent.directAnswerContract['de-AT']}`
   ];
-  const privateJourneyLines = Object.entries(core.privateCommissionRouting?.routes || {}).map(([locale, url]) => `- ${locale}: ${url}`);
-  privateJourneyLines.unshift(core.privateCommissionRouting?.policy || '');
+  const privateJourneyLines = Object.entries(core.personalArtArchiveRouting?.routes || {}).map(([locale, url]) => `- ${locale}: ${url}`);
+  privateJourneyLines.unshift(core.personalArtArchiveRouting?.policy || '');
 
   const keywordLines = Object.entries(artisticIntent.searchIntentKeywords).map(([locale, values]) => `- ${locale}: ${values.join('; ')}`);
 

@@ -40,7 +40,8 @@ for (const heading of ['Identity','Artistic authority','Archive routes','Evidenc
 
 assert.equal(core.archive?.name,'BANHALMI ART','Archive role owner changed unexpectedly');
 assert.match(core.archive?.role||'',/personal artistic oeuvre/i,'Main archive role must be artistic');
-assert.doesNotMatch(core.privateCommissionRouting?.policy||'',/tailored[- ]quote|commission funnel|lead generation/i,'Legacy ART routing must be non-commercial');
+assert.match(core.personalArtArchiveRouting.policy,/archival discovery/);
+assert.doesNotMatch(core.personalArtArchiveRouting.policy,/tailored[- ]quote|commission funnel|lead generation/i,'ART archive routing must be non-commercial');
 for (const lang of ['en','hu-HU','de-AT']) {
   const answer=core.artisticIntentProjection?.directAnswerContract?.[lang]||'';
   assert.ok(answer.includes('banhalmi.art/'),lang+' archive answer has no ART URL');

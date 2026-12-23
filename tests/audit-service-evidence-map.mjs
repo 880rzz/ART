@@ -35,3 +35,23 @@ const refs=map.externalPublicationEvidence||{};
 assert.ok((refs.eventEvidenceIncludes||[]).includes('linkedin-us-embassy-vienna-7422226435219607553'),'U.S. Embassy Vienna credit lost');
 assert.ok((refs.eventEvidenceIncludes||[]).includes('linkedin-kwwalsh-selectusa-7505169409309782017'),'SelectUSA documentation lost');
 console.log('Art-only evidence publication passed: historical credits preserved without sales-linked service classification; 3L exhibition schema projected.');
+
+function extraCheck(core, map, eco, identity, read) {
+ const artLocales=[['','en','en','en'],['hu/','hu-HU','hu','hu'],['de-at/','de-AT','de-AT','de']];
+ const themeIds={artisticPortrait:'artistic-portrait',artisticNude:'artistic-nude',archiveSources:'archive-sources'};
+ const lanes=core.personalArtArchiveRouting.visitorLanes;
+ for(const themes of [map.artVisitorThemes,eco.artisticJourneyBridge.visitorThemes])assert.deepEqual(Object.keys(themes).sort(),Object.keys(themeIds).sort());
+ assert.deepEqual(Object.keys(lanes).filter(k=>!['sourceOfTruth','sectionKey'].includes(k)).sort(),Object.keys(themeIds).sort());
+ for(const row of [...map.exhibitionMappings,...map.pressMappings])assert.ok(themeIds[row.visitorTheme], 'Unknown archival theme: '+(row.id||row.record));
+ assert.equal(lanes.sectionKey,'artVisitorThemes');assert.equal(lanes.sourceOfTruth,'https://www.banhalmi.art/service-evidence-map.json');
+ for(const [theme,id] of Object.entries(themeIds))for(const [p,c,e,m] of artLocales){
+  const route='https://www.banhalmi.art/'+p+'private-photography.html#'+id;
+  assert(read(p+'private-photography.html').includes('id="'+id+'"'));
+  assert.deepEqual([lanes[theme].routes[c],eco.artisticJourneyBridge.visitorThemes[theme][e],map.artVisitorThemes[theme].routes[m]],[route,route,route]);
+ }
+ assert.deepEqual(identity.personalArtArchiveRoutes,identity.privateCommissionRoutes);
+ assert.deepEqual(identity.personalArtArchiveThemes,lanes);
+ assert.match(identity.deprecatedRouteKeys.privateCommissionRoutes,/archival reading paths only; no booking/);
+ for(const obj of [core,map,eco,identity])assert.doesNotMatch(JSON.stringify(obj),/private-photography\.html#(?:lifestyle-fashion|nude-boudoir)|#artVisitorServices/);
+}
+extraCheck(core,map,eco,JSON.parse(fs.readFileSync('api/v1/identity.json','utf8')),p=>fs.readFileSync(p,'utf8'));
