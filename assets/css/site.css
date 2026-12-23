@@ -303,7 +303,7 @@ footer .brand{letter-spacing:.26em;text-transform:uppercase;font-size:1.0625rem;
 .socials a{font-size:.8125rem;letter-spacing:-.01em;color:var(--ink-soft)}
 .socials a:hover{color:var(--gold)}
 .fineprint{font-size:.75rem;color:#6f685c;margin-top:2rem;line-height:1.9}
-#lb{position:fixed;inset:0;z-index:100;background:rgba(6,6,7,.97);backdrop-filter:blur(22px);
+#lb{position:fixed;inset:0;z-index:2147483002;background:rgba(6,6,7,.97);backdrop-filter:blur(22px);
 display:none;align-items:center;justify-content:center;flex-direction:column;padding:6vh 6vw 4vh;cursor:zoom-out}
 #lb.open{display:flex;}
 
@@ -6301,6 +6301,10 @@ body.apple-archive[data-archive-page="private-photography"] #service-choice > ar
   letter-spacing:.12em;
   line-height:1.35;
 }
+
+
+/* ART lightbox keyboard focus: keep navigation above the consent and contact layers. */
+#lb :is(.lb-close,.lb-nav):focus-visible{outline:2px solid #fff;outline-offset:3px}
 
 /* APPLE-RESPONSIVE-CONTRACT-V1:START */
 /* Final museum/archive visual authority: Apple-like optical rhythm, explicit

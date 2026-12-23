@@ -1,0 +1,267 @@
+{
+  "ebredes": {
+    "isbn": "978-963-12-8663-2",
+    "sources": [
+      {
+        "url": "https://bookline.hu/product/home.action?_v=Elek_Erika_Banhalmi_Norbert_Ebredes_a&type=20&id=4006515",
+        "labels": [
+          "Bookline · bookseller record (waitlist)",
+          "Bookline · Buchhandelsdatensatz (vormerkbar)",
+          "Bookline · könyvesbolti adatlap (előjegyezhető)"
+        ]
+      },
+      {
+        "url": "https://www.lensculture.com/books/20590-awakening-a-new-beginning",
+        "labels": [
+          "LensCulture · photobook record",
+          "LensCulture · Fotobuchdatensatz",
+          "LensCulture · fotókönyvadatlap"
+        ]
+      },
+      {
+        "url": "https://14.kerulet.ittlakunk.hu/kultura-szabadido/170419/ebredes-megrazo-aktfotok-daganatos-holgyekrol",
+        "labels": [
+          "Ittlakunk.hu · 2017 exhibition and forthcoming book",
+          "Ittlakunk.hu · Ausstellung und geplantes Buch 2017",
+          "Ittlakunk.hu · 2017-es kiállítás és a készülő könyv"
+        ]
+      },
+      {
+        "url": "https://vehir.hu/cikk/40103-kepesek-vagyunk-legyozni-a-rakot",
+        "labels": [
+          "Vehír · 2018 book presentation in Veszprém",
+          "Vehír · Buchpräsentation 2018 in Veszprém",
+          "Vehír · 2018-as veszprémi könyvbemutató"
+        ]
+      },
+      {
+        "url": "https://web.archive.org/web/20221127081800/https://www.norbertbanhalmi.com/konyveim",
+        "labels": [
+          "BANHALMI · archived 2022 book page with original Női Egészségcentrum order link",
+          "BANHALMI · archivierte Buchseite 2022 mit Bestelllink des Frauengesundheitszentrums",
+          "BANHALMI · 2022-es archív könyvoldal a Női Egészségcentrum eredeti rendelési linkjével"
+        ]
+      }
+    ]
+  },
+  "szosszenetek": {
+    "isbn": "978-615-00-0053-4",
+    "sources": [
+      {
+        "url": "https://web.archive.org/web/20201203103917/https://moly.hu/konyvek/vincent-vincent-szosszenetek",
+        "labels": [
+          "Moly · archived book record and 2017 reader review",
+          "Moly · archivierter Buchdatensatz und Leserrezension 2017",
+          "Moly · archivált könyvadatlap és 2017-es olvasói értékelés"
+        ]
+      },
+      {
+        "url": "https://web.archive.org/web/20221127081800/https://www.norbertbanhalmi.com/konyveim",
+        "labels": [
+          "BANHALMI · archived 2022 page with original order link",
+          "BANHALMI · archivierte Seite 2022 mit ursprünglichem Bestelllink",
+          "BANHALMI · 2022-es archív könyvoldal az eredeti rendelési linkkel"
+        ]
+      }
+    ]
+  },
+  "anovilaga": {
+    "isbn": "978-615-00-1829-4",
+    "sources": [
+      {
+        "url": "https://www.libri.hu/konyv/banhalmi_norbert.a-no-vilaga.html",
+        "labels": [
+          "Libri · original edition bookseller record",
+          "Libri · Buchhandelsdatensatz der Originalausgabe",
+          "Libri · eredeti kiadás könyvesbolti adatlapja"
+        ]
+      },
+      {
+        "url": "https://www.libri.hu/konyv/A-no-vilaga-17.html",
+        "labels": [
+          "Libri Antikvár · secondhand edition listing",
+          "Libri Antikvár · Antiquariatsangebot",
+          "Libri Antikvár · antikvár példány adatlapja"
+        ]
+      },
+      {
+        "url": "https://www.szukits.hu/a-no-vilaga",
+        "labels": [
+          "Szukits · bookseller record (waitlist)",
+          "Szukits · Buchhandelsdatensatz (vormerkbar)",
+          "Szukits · könyvesbolti adatlap (előjegyezhető)"
+        ]
+      },
+      {
+        "url": "https://www.axioart.com/tetel/a-no-vilaga-banhalmi-norbert-1979-szerk-lenart-eva-m-fb1f6bde",
+        "labels": [
+          "Axioart / Darabanth · archived auction lot, 21 November 2024",
+          "Axioart / Darabanth · Auktionsarchiv, 21. November 2024",
+          "Axioart / Darabanth · 2024. november 21-i árverési archívum"
+        ]
+      }
+    ]
+  },
+  "meses-konyv": {
+    "isbn": "978-615-6030-04-7",
+    "sources": [
+      {
+        "url": "https://www.goodreads.com/book/show/51468235-mes-s-k-nyv",
+        "labels": [
+          "Goodreads · book catalogue",
+          "Goodreads · Buchkatalog",
+          "Goodreads · könyvkatalógus"
+        ]
+      }
+    ]
+  },
+  "menopauza-szexi": {
+    "isbn": "978-615-6748-47-8",
+    "sources": [
+      {
+        "url": "https://fuga.org.hu/fevent/a-menopauza-szexi-konyvbemutato-es-kiallitas/",
+        "labels": [
+          "FUGA · official book launch and exhibition",
+          "FUGA · offizielle Buchpräsentation und Ausstellung",
+          "FUGA · hivatalos könyvbemutató és kiállítás"
+        ]
+      },
+      {
+        "url": "https://www.stilusestechnika.hu/termek/papaya-therapy-a-menopauza-szexi/",
+        "labels": [
+          "Stílus és Technika · publisher book record",
+          "Stílus és Technika · Verlagsdatensatz",
+          "Stílus és Technika · kiadói könyvadatlap"
+        ]
+      },
+      {
+        "url": "https://www.a-menopauza-szexi.hu/norbi/",
+        "labels": [
+          "A menopauza szexi · photographer and visual concept",
+          "A menopauza szexi · Fotograf und visuelles Konzept",
+          "A menopauza szexi · a fotográfus és a vizuális koncepció"
+        ]
+      },
+      {
+        "url": "https://www.stilusestechnika.hu/2026/10/19/papaya-therapy-a-menopauza-szexi/",
+        "labels": [
+          "Stílus és Technika · published foreword",
+          "Stílus és Technika · veröffentlichtes Vorwort",
+          "Stílus és Technika · a kötet előszava"
+        ]
+      },
+      {
+        "url": "https://www.a-menopauza-szexi.hu/",
+        "labels": [
+          "A menopauza szexi · official book website",
+          "A menopauza szexi · offizielle Buchwebsite",
+          "A menopauza szexi · hivatalos könyvoldal"
+        ]
+      },
+      {
+        "url": "https://www.a-menopauza-szexi.hu/rolunk/",
+        "labels": [
+          "A menopauza szexi · author’s introduction",
+          "A menopauza szexi · Vorstellung der Autorin",
+          "A menopauza szexi · a szerző bemutatkozása"
+        ]
+      },
+      {
+        "url": "https://www.facebook.com/ildiko.platthy/posts/pfbid0z1FELUEEC7bRyjxrEh3cCZRvMszFuLjTNfXFJcdZVtGquVDMwnVTGcZiBBBhpP7Kl",
+        "labels": [
+          "Facebook · Platthy Ildikó’s public thank-you post, 14 November 2026",
+          "Facebook · öffentlicher Dank von Platthy Ildikó, 14. November 2026",
+          "Facebook · Platthy Ildikó nyilvános köszönőposztja, 2026. november 14."
+        ]
+      },
+      {
+        "url": "https://www.a-menopauza-szexi.hu/konyvbemutato-2026-11-13/",
+        "labels": [
+          "A menopauza szexi · official launch gallery",
+          "A menopauza szexi · offizielle Bildergalerie zur Buchpräsentation",
+          "A menopauza szexi · a könyvbemutató hivatalos galériája"
+        ]
+      },
+      {
+        "url": "https://programradar.hu/e/9522bed051396b97",
+        "labels": [
+          "Programradar · book launch and exhibition",
+          "Programradar · Buchpräsentation und Ausstellung",
+          "Programradar · könyvbemutató és kiállítás"
+        ]
+      },
+      {
+        "url": "https://www.stilusestechnika.hu/events/",
+        "labels": [
+          "Stílus és Technika · publisher event programme",
+          "Stílus és Technika · Veranstaltungsprogramm des Verlags",
+          "Stílus és Technika · kiadói eseményprogram"
+        ]
+      },
+      {
+        "url": "https://www.libri.hu/konyv/a-menopauza-szexi.html",
+        "labels": [
+          "Libri · bookseller record",
+          "Libri · Buchhandelsdatensatz",
+          "Libri · könyvesbolti adatlap"
+        ]
+      },
+      {
+        "url": "https://alexandra.hu/konyv/stilus-es-technika-kiado/papaya-therapy/a-menopauza-szexi",
+        "labels": [
+          "Alexandra · bookseller record",
+          "Alexandra · Buchhandelsdatensatz",
+          "Alexandra · könyvesbolti adatlap"
+        ]
+      },
+      {
+        "url": "https://www.xpress.hu/a-menopauza-szexi",
+        "labels": [
+          "Xpress · bookseller record",
+          "Xpress · Buchhandelsdatensatz",
+          "Xpress · könyvesbolti adatlap"
+        ]
+      },
+      {
+        "url": "https://port.hu/esemeny/egyeb/a-menopauza-szexi-konyvbemutato-es-kiallitas/event-6292306",
+        "labels": [
+          "PORT.hu · book launch and exhibition",
+          "PORT.hu · Buchpräsentation und Ausstellung",
+          "PORT.hu · könyvbemutató és kiállítás"
+        ]
+      },
+      {
+        "url": "https://webshop.rozsavolgyi.hu/hu/konyv/ismeretterjeszto-1/tarsadalomtudomany/a-menopauza-szexi-1",
+        "labels": [
+          "Rózsavölgyi · bookseller record",
+          "Rózsavölgyi · Buchhandelsdatensatz",
+          "Rózsavölgyi · könyvesbolti adatlap"
+        ]
+      },
+      {
+        "url": "https://www.konyvespolc.ro/a-menopauza-szexi-198806",
+        "labels": [
+          "Könyvespolc.ro · bookseller record",
+          "Könyvespolc.ro · Buchhandelsdatensatz",
+          "Könyvespolc.ro · könyvesbolti adatlap"
+        ]
+      },
+      {
+        "url": "https://www.regikonyvek.hu/kiadas/a-menopauza-szexi-2026-stilus-es-technika-kiado",
+        "labels": [
+          "Régikönyvek · edition record",
+          "Régikönyvek · Ausgabedatensatz",
+          "Régikönyvek · kiadási adatlap"
+        ]
+      },
+      {
+        "url": "https://konyv.arukereso.hu/a-menopauza-szexi-isbn-9786156748478-m58115929/",
+        "labels": [
+          "Árukereső · bookseller comparison",
+          "Árukereső · Buchhandelsvergleich",
+          "Árukereső · könyvkereskedői összehasonlítás"
+        ]
+      }
+    ]
+  }
+}
