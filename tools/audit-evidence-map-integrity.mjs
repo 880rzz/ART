@@ -29,13 +29,14 @@ for(const entry of map.pressMappings||[]){
  assert.match(entry.sourceUrl||'',/^https:\/\//,entry.record+': missing HTTPS evidence');
  assert.ok(!('service' in entry),entry.record+': commercial service attachment');
 }
-for(const category of ['artisticPortrait','lifestyleFashion','artisticNudeBoudoir']){
+for(const category of ['artisticPortrait','artisticNude','archiveSources']){
  const theme=map.artVisitorThemes?.[category];
  assert.ok(theme?.htmlIds?.length,category+': lost visitor theme');
  for(const lang of ['en','hu','de'])assert.ok(theme.routes?.[lang]?.startsWith('https://www.banhalmi.art/'),category+': lost '+lang);
  assert.ok(!('professionalCapability' in theme),category+': professional sales classification');
 }
-assert.ok(map.artVisitorThemes.artisticNudeBoudoir.subtypes.artisticNude.canonicalRoutes.en.endsWith('/exhibitions/ebredes.html'),'Ébredés route missing');
+assert.ok(map.artVisitorThemes.artisticNude.canonicalRoutes.en.endsWith('/exhibitions/ebredes.html'),'Ébredés route missing');
 assert.doesNotMatch(JSON.stringify(map),/banhalmiphotography\.com\/[^"\s]*#(?:service|professional-portfolio|request-quote)/i,'business conversion edge in artistic evidence');
+for(const row of [...(map.exhibitionMappings||[]),...(map.pressMappings||[])])assert.ok(map.artVisitorThemes[row.visitorTheme], 'Missing visitor theme for '+(row.id||row.record));
 assert.ok((map.exhibitionMappings||[]).length>=4 && (map.pressMappings||[]).length>=6,'verified exhibition/press mapping degraded');
 console.log('ART source evidence passed: verified source IDs, four exhibitions, six press records, three languages, artistic-only thematic routes.');

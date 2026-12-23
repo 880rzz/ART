@@ -39,7 +39,7 @@
       ],
       "evidenceSubtype": "artisticNude",
       "artisticTheme": "bodyIdentity",
-      "visitorTheme": "artisticNudeBoudoir"
+      "visitorTheme": "artisticNude"
     },
     {
       "id": "femmefatale",
@@ -54,7 +54,7 @@
       ],
       "evidenceSubtype": "artistBranding",
       "artisticTheme": "stagedPerformance",
-      "visitorTheme": "lifestyleFashion"
+      "visitorTheme": "archiveSources"
     },
     {
       "id": "balerina-project-new-york",
@@ -69,7 +69,7 @@
       ],
       "evidenceSubtype": "fashionEditorial",
       "artisticTheme": "stagedPerformance",
-      "visitorTheme": "lifestyleFashion"
+      "visitorTheme": "archiveSources"
     }
   ],
   "pressMappings": [
@@ -88,7 +88,7 @@
       "reason": "Direct external account of artistic nude photography, body image, vulnerability and trust.",
       "evidenceSubtype": "artisticNude",
       "artisticTheme": "bodyIdentity",
-      "visitorTheme": "artisticNudeBoudoir"
+      "visitorTheme": "artisticNude"
     },
     {
       "record": "press-09",
@@ -105,7 +105,7 @@
       "reason": "Independent 2022 profile documenting The Men’s Dream as an NFT collection derived from fine-art nude photography, with blockchain/OpenSea context, New York presentation and auction, charitable purpose and physical canvas counterparts.",
       "evidenceSubtype": "artisticNude",
       "artisticTheme": "bodyIdentity",
-      "visitorTheme": "artisticNudeBoudoir"
+      "visitorTheme": "artisticNude"
     },
     {
       "record": "press-21",
@@ -237,61 +237,19 @@
       ],
       "interpretation": "Presence and identity portraiture on the private photography page. Political subject reuse is not endorsement or commission proof."
     },
-    "lifestyleFashion": {
+    "artisticNude": {
       "htmlIds": [
-        "lifestyle-fashion"
+        "artistic-nude"
       ],
       "routes": {
-        "en": "https://www.banhalmi.art/private-photography.html#lifestyle-fashion",
-        "hu": "https://www.banhalmi.art/hu/private-photography.html#lifestyle-fashion",
-        "de": "https://www.banhalmi.art/de-at/private-photography.html#lifestyle-fashion"
+        "en": "https://www.banhalmi.art/private-photography.html#artistic-nude",
+        "hu": "https://www.banhalmi.art/hu/private-photography.html#artistic-nude",
+        "de": "https://www.banhalmi.art/de-at/private-photography.html#artistic-nude"
       },
-      "subtypes": {
-        "artistBranding": {
-          "parentTheme": "lifestyleFashion"
-        },
-        "fashionEditorial": {
-          "parentTheme": "lifestyleFashion"
-        },
-        "cataloguePortfolio": {
-          "parentTheme": "lifestyleFashion"
-        },
-        "lifestyle": {
-          "parentTheme": "lifestyleFashion"
-        }
-      },
-      "exhibitionMappings": [
-        "femmefatale",
-        "balerina-project-new-york"
-      ],
-      "interpretation": "Documented fashion, editorial and staged portrait photographs, catalogues and related archival works; no private commission offer."
-    },
-    "artisticNudeBoudoir": {
-      "htmlIds": [
-        "nude-boudoir"
-      ],
-      "routes": {
-        "en": "https://www.banhalmi.art/private-photography.html#nude-boudoir",
-        "hu": "https://www.banhalmi.art/hu/private-photography.html#nude-boudoir",
-        "de": "https://www.banhalmi.art/de-at/private-photography.html#nude-boudoir"
-      },
-      "subtypes": {
-        "boudoir": {
-          "routes": {
-            "en": "https://www.banhalmi.art/private-photography.html#nude-boudoir",
-            "hu": "https://www.banhalmi.art/hu/private-photography.html#nude-boudoir",
-            "de": "https://www.banhalmi.art/de-at/private-photography.html#nude-boudoir"
-          },
-          "parentTheme": "artisticNudeBoudoir"
-        },
-        "artisticNude": {
-          "canonicalRoutes": {
-            "en": "https://www.banhalmi.art/exhibitions/ebredes.html",
-            "hu": "https://www.banhalmi.art/hu/exhibitions/ebredes.html",
-            "de": "https://www.banhalmi.art/de-at/exhibitions/ebredes.html"
-          },
-          "parentTheme": "artisticNudeBoudoir"
-        }
+      "canonicalRoutes": {
+        "en": "https://www.banhalmi.art/exhibitions/ebredes.html",
+        "hu": "https://www.banhalmi.art/hu/exhibitions/ebredes.html",
+        "de": "https://www.banhalmi.art/de-at/exhibitions/ebredes.html"
       },
       "exhibitionMappings": [
         "ebredes"
@@ -300,7 +258,18 @@
         "press-07",
         "press-15"
       ],
-      "interpretation": "Artistic nude and body-history themes connect to the Ébredés exhibition/book and related verified work; no pricing, booking or quote route."
+      "interpretation": "The body as an artistic subject and Ébredés documentary exhibition and book; not an enquiry or booking route."
+    },
+    "archiveSources": {
+      "htmlIds": [
+        "archive-sources"
+      ],
+      "routes": {
+        "en": "https://www.banhalmi.art/private-photography.html#archive-sources",
+        "hu": "https://www.banhalmi.art/hu/private-photography.html#archive-sources",
+        "de": "https://www.banhalmi.art/de-at/private-photography.html#archive-sources"
+      },
+      "interpretation": "Related works and curatorial context for the personal artistic archive."
     }
   }
 }
