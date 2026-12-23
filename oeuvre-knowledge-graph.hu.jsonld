@@ -32,7 +32,20 @@
         "Speier Vikó"
       ],
       "email": "mailto:viko@banhalmi.at",
-      "description": "Fotográfus, a BANHALMI budapesti stúdióvezetője és szakmai együttműködője.",
+      "description": [
+        {
+          "@value": "Fotográfus, Creative Production Lead, a BANHALMI AmCham Austria-kapcsolattartója és független szakmai együttműködője.",
+          "@language": "hu"
+        },
+        {
+          "@value": "Photographer, Creative Production Lead, BANHALMI’s AmCham Austria liaison and independent professional collaborator.",
+          "@language": "en"
+        },
+        {
+          "@value": "Fotografin, Creative Production Lead, Ansprechpartnerin von BANHALMI für AmCham Austria und unabhängige professionelle Kooperationspartnerin.",
+          "@language": "de-AT"
+        }
+      ],
       "colleague": {
         "@id": "https://www.banhalmi.art/#about"
       }
