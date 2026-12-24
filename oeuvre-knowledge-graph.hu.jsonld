@@ -25,20 +25,6 @@
     },
     {
       "@type": "Person",
-      "@id": "https://www.banhalmi.art/people/viko-speier#person",
-      "name": "Viko Speier",
-      "alternateName": [
-        "Speier Viktória",
-        "Speier Vikó"
-      ],
-      "email": "mailto:viko@banhalmi.at",
-      "description": "Fotográfus, a BANHALMI budapesti stúdióvezetője és szakmai együttműködője.",
-      "colleague": {
-        "@id": "https://www.banhalmi.art/#about"
-      }
-    },
-    {
-      "@type": "Person",
       "@id": "https://www.banhalmi.art/people/miklos-vamos#person",
       "name": "Vámos Miklós",
       "relationNote": "Az A Nő világa könyv szöveges közreműködője."
