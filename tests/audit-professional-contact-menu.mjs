@@ -23,6 +23,13 @@ for(const file of pages){
   assert.equal(links.length,1,file+': exactly one professional contact menu item');
   assert.equal(links[0][1],spec.href,file+': wrong professional contact locale or domain');
   assert.equal(links[0][2],spec.text,file+': wrong contact label');
+  const separate=lang==='hu'
+    ?'Külön szakmai weboldal fotózási megkeresésekhez.'
+    :lang==='de'
+      ?'Separate Website für fotografische Aufträge.'
+      :'Separate professional website for photography enquiries.';
+  assert.ok(menu.includes(separate),file+': professional website must be clearly distinguished from direct artistic contact');
+
   assert.ok(html.includes('mailto:hello@norbertbanhalmi.com'),file+': historic artist correspondence removed');
   assert.ok(!menu.includes('tel:+36')&&!menu.includes('https://wa.me/'),file+': no professional telephone/WhatsApp on ART');
 }
