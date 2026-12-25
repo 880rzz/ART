@@ -28,14 +28,14 @@ if (!/header\.hero \.hero-cta a\.btn::before/.test(css)) errors.push('hero CTA g
 if (!/linear-gradient\(90deg,#EDF4FA,#A9C4DE 48%,#DCC56B 88%\)/.test(css)) errors.push('hero CTA must reuse the archive h1/h2 accent gradient');
 
 const homes = [
-  ['index.html', ['Gallery', 'Favorite themes', 'Exhibitions', 'Books'], ['/#works', '/#about', '/#exhibitions', '/#books']],
-  ['hu/index.html', ['Galéria', 'Kedvenc témák', 'Kiállítások', 'Könyvek'], ['/hu/#works', '/hu/#about', '/hu/#exhibitions', '/hu/#books']],
-  ['de-at/index.html', ['Galerie', 'Lieblingsthemen', 'Ausstellungen', 'Bücher'], ['/de-at/#works', '/de-at/#about', '/de-at/#exhibitions', '/de-at/#books']]
+  ['index.html', ['Gallery', 'About the artist', 'Exhibitions', 'Books'], ['/#works', '/#about', '/#exhibitions', '/#books']],
+  ['hu/index.html', ['Galéria', 'Az alkotóról', 'Kiállítások', 'Könyvek'], ['/hu/#works', '/hu/#about', '/hu/#exhibitions', '/hu/#books']],
+  ['de-at/index.html', ['Galerie', 'Über den Künstler', 'Ausstellungen', 'Bücher'], ['/de-at/#works', '/de-at/#about', '/de-at/#exhibitions', '/de-at/#books']]
 ];
 for (const [path] of homes) {
   const group = (fs.readFileSync(path, 'utf8').match(/<div class="hero-cta">([\s\S]*?)<\/div>/) || [])[1] || '';
   if (/private-photography|Privát fotózás|Private photography|Private Fotografie/i.test(group)) {
-    errors.push(`${path}: private photography belongs in the menu, not the hero CTA row (Favorite themes replaced it)`);
+    errors.push(`${path}: private photography belongs in the menu, not the hero CTA row (the artist introduction replaced it)`);
   }
 }
 for (const [path, labels, hrefs] of homes) {

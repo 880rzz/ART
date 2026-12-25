@@ -58,6 +58,17 @@ for(const [prefix,expectedSummaries] of pages){
  inventories.push(ids);
 }
 for(const ids of inventories.slice(1))assert.deepEqual(ids,inventories[0],'all languages expose the same works');
+// Progress is a visible fact, not a promise of a completed exhibition.
+for (const [file, progress] of [
+  ['exhibitions/euforia.html','4 of 20 planned works documented'],
+  ['hu/exhibitions/euforia.html','4 dokumentált mű a tervezett 20-ból'],
+  ['de-at/exhibitions/euforia.html','4 von 20 geplanten Werken dokumentiert'],
+]) {
+  const page=fs.readFileSync(file,'utf8');
+  assert.ok(page.includes(progress),file+': visible progress must distinguish documented and planned works');
+}
+const llm=fs.readFileSync('llms.txt','utf8');
+assert.ok(llm.includes('four documented works, sixteen unassigned'),'Machine-readable project progress must match visible counts');
 const css=fs.readFileSync('assets/css/site.css','utf8');
 for(const token of ['.euforia-record>summary{font-size:1rem','.euforia-record-content{padding:clamp(.75rem,2vw,1.5rem);max-width:72ch','.euforia-record-content p{font-size:1rem;font-weight:400;line-height:1.65','.euforia-record-part+.euforia-record-part{margin-top:2rem'])assert.ok(css.includes(token),'canonical typography missing: '+token);
 assert.ok(css.includes('.euforia-artwork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))'),'desktop EUFORIA artwork contract must use two columns');
