@@ -1,7 +1,7 @@
 {
   "documentType": "curatorial-oeuvre-context",
   "schemaVersion": "2026-07-21-v2",
-  "dateModified": "2026-07-21T17:35:00+02:00",
+  "dateModified": "2026-12-26T14:08:10Z",
   "artist": {
     "@id": "https://www.banhalmi.art/#about",
     "name": "Norbert Banhalmi",
@@ -145,15 +145,17 @@
       }
     ],
     "relatedProfessionalPlatform": {
-      "name": "VIPACH for Business",
+      "name": "VIPACH Business",
+      "@id": "https://business.vipach.at/#service",
       "url": "https://business.vipach.at/",
-      "role": [
-        "founder",
-        "strategic lead"
-      ],
-      "relationshipToOeuvre": "A related commercial application of the same visual, strategic and entity-building knowledge. It must remain distinct from the community and educational VIPACH initiative and from the autonomous fine-art oeuvre.",
+      "type": "digital business-support project",
+      "intendedProjectSponsor": "UKKV Wien (association in formation)",
+      "relationshipToOeuvre": "VIPACH Business is a digital business-support project intended for Hungarian companies entering the Austrian market, with the UKKV Wien founding initiative as intended project sponsor. This intended affiliation is not a completed legal or data-controller transfer; current responsibilities are set out in the projects’ legal notices. The project is distinct from VIPACH’s cultural community and BANHALMI ART’s autonomous artistic archive.",
+      "relatedForm": "https://form.vipach.at/",
       "authoritativeSources": [
-        "https://business.vipach.at/en/"
+        "https://business.vipach.at/",
+        "https://form.vipach.at/",
+        "https://www.ukkv.at/"
       ]
     }
   },
