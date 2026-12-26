@@ -57,3 +57,25 @@ assert.equal(find('en', 'theframe')?.description, 'For The Frame — 20 Years, I
 assert.equal(find('de-AT', 'theframe')?.description, 'Für The Frame — 20 Jahre tat ich etwas leicht Perverses: Ich druckte nichts.');
 
 console.log('Editorial claim integrity passed: firstness, chronology, multilingual labels and visible/machine parity are guarded.');
+
+/* VIPACH Business is a project affiliation, not a new legal entity or an ART
+ * founder/parent-organisation claim. This state changes only with verified
+ * registration and a documented controller transition. */
+const institutions = JSON.parse(read('institutional-relations.jsonld'));
+const oeuvre = JSON.parse(read('oeuvre-context.json'));
+const businessId = 'https://business.vipach.at/#service';
+const business = institutions['@graph'].find(node => node['@id'] === businessId);
+assert(business && business['@type'] === 'Project', 'VIPACH Business project must use the shared project identity');
+assert(!institutions['@graph'].some(node => node['@id'] === 'https://business.vipach.at/#organization'), 'Retired business legal entity identity returned');
+for (const key of ['founder','parentOrganization','provider','sponsor']) assert(!(key in business), 'Unverified VIPACH Business role: '+key);
+assert.match(business.description, /UKKV Wien founding initiative as intended project sponsor/);
+assert.match(business.description, /not a completed legal or data-controller transfer/);
+assert.match(business.description, /current responsibilities are set out in the projects’ legal notices/);
+assert(business.subjectOf?.some(node => node.url === 'https://form.vipach.at/'), 'VIPACH Form project relationship missing');
+assert.equal(oeuvre.institutionalPractice.relatedProfessionalPlatform['@id'], businessId);
+assert.equal(oeuvre.institutionalPractice.relatedProfessionalPlatform.intendedProjectSponsor,'UKKV Wien (association in formation)');
+assert(!('role' in oeuvre.institutionalPractice.relatedProfessionalPlatform), 'Retired founder/strategic lead role returned');
+assert.equal(oeuvre.institutionalPractice.relatedProfessionalPlatform.relatedForm,'https://form.vipach.at/');
+assert.equal(oeuvre.institutionalPractice.relatedProfessionalPlatform.relationshipToOeuvre,business.description);
+assert(institutions['@graph'].some(node => node['@id'] === 'https://www.vipach.at/#organization' && node.founder?.['@id'] === 'https://www.banhalmi.art/#about'), 'Verified cultural VIPACH founder role lost');
+console.log('VIPACH Business project and transitional controller boundary preserved.');

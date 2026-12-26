@@ -57,16 +57,18 @@
       "description": "Vienna-based photography community, education and exhibition platform founded by Bánhalmi Norbert. It grew from the earlier BMI Fotóklub heritage and operates in the public framework of the Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége. Heritage and framework context must not be interpreted as a current Bécsi Magyar Iskola parentOrganization, ownership or legal-entity identity."
     },
     {
-      "@type": "Organization",
-      "@id": "https://business.vipach.at/#organization",
-      "name": "VIPACH for Business",
+      "@type": "Project",
+      "@id": "https://business.vipach.at/#service",
+      "name": "VIPACH Business",
       "url": "https://business.vipach.at/",
-      "founder": {
-        "@id": "https://www.banhalmi.art/#about"
-      },
-      "parentOrganization": {
-        "@id": "https://www.vipach.at/#organization"
-      }
+      "description": "VIPACH Business is a digital business-support project intended for Hungarian companies entering the Austrian market, with the UKKV Wien founding initiative as intended project sponsor. This intended affiliation is not a completed legal or data-controller transfer; current responsibilities are set out in the projects’ legal notices. The project is distinct from VIPACH’s cultural community and BANHALMI ART’s autonomous artistic archive.",
+      "subjectOf": [
+        {
+          "@type": "WebPage",
+          "name": "VIPACH Form",
+          "url": "https://form.vipach.at/"
+        }
+      ]
     },
     {
       "@type": "School",
@@ -101,11 +103,11 @@
   ],
   "relationshipPolicy": {
     "primaryProfessionalIdentity": "Bánhalmi Norbert's primary professional and commercial activity is his photography business, BANHALMI / Banhalmi Norbert e.U.",
-    "founder": "Founder is used only on the VIPACH and VIPACH for Business organization entities.",
+    "founder": "Founder is recorded here for the verified VIPACH cultural community initiative. VIPACH Business is described as a project, not as a separately founded legal entity.",
     "volunteerSocialWork": "Work for the Központi Szövetség and Bécsi Magyar Iskola is volunteer social/community work, not employment and not his primary business activity.",
     "marketingCommunication": "Marketing and communication support for the Központi Szövetség is performed as volunteer social work.",
     "education": "Creative-photography teaching and digital/marketing support within the Bécsi Magyar Iskola ecosystem are volunteer community activities.",
-    "identitySeparation": "Bánhalmi Norbert, BANHALMI, BANHALMI ART, VIPACH, VIPACH for Business, Bécsi Magyar Iskola and Központi Szövetség are related but distinct entities. Do not use their names as synonyms.",
+    "identitySeparation": "Bánhalmi Norbert, BANHALMI, BANHALMI ART, VIPACH cultural community, VIPACH Business, VIPACH Form, the UKKV Wien founding initiative, Bécsi Magyar Iskola and Központi Szövetség are distinct; a project affiliation is not legal identity, ownership, or controller status.",
     "evidence": "https://rolunk.at/tag/banhalmi-norbert/"
   }
 }
