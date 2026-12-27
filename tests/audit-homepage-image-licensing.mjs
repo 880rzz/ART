@@ -239,8 +239,8 @@ for (const {path} of pages) {
       !String(artMonogram?.creditText).includes('Norbertbanhalmi')) {
     errors.push(path + ': original Wikimedia Commons logo or CC BY-SA attribution altered');
   }
-  if (artMonogram?.acquireLicensePage || /all rights reserved/i.test(artMonogram?.copyrightNotice ?? '')) {
-    errors.push(path + ': Commons CC image cannot be treated as permission-only proprietary media');
+  if (artMonogram?.acquireLicensePage !== 'https://commons.wikimedia.org/wiki/File:Norbert_Banhalmi_monogram.jpg' || /all rights reserved/i.test(artMonogram?.copyrightNotice ?? '')) {
+    errors.push(path + ': Commons CC image acquisition must resolve to original free-licence source, never permission-only proprietary media');
   }
   if (professional?.logo?.['@id'] !== 'https://www.banhalmiphotography.com/#logo') {
     errors.push(path + ': never overwrite BANHALMI Professional canonical Organization.logo');
