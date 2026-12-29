@@ -21,7 +21,7 @@ function asArray(value) {
 const PERSON_ID = 'https://www.banhalmi.art/#about';
 const CENTRAL_ID = 'https://www.kozpontiszovetseg.at/#organization';
 const BMI_ID = 'https://www.magyariskola.at/#school';
-const VIPACH_ID = 'https://www.vipach.at/#organization';
+const VIPACH_ID = 'https://vipach.at/#organization';
 const HIPSTUDIO_ID = 'https://www.hipstudio.hu/#organization';
 const Q_PERSON = 'https://www.wikidata.org/wiki/Q56391118';
 const WIKIPEDIA = 'https://hu.wikipedia.org/wiki/B%C3%A1nhalmi_Norbert';
@@ -50,7 +50,7 @@ function validatePersonGraph(data, label, requireHipstudio = false) {
   const vipach = affiliations.find((entry) => entry?.['@id'] === VIPACH_ID);
   if (!central || central.sameAs !== 'https://www.wikidata.org/wiki/Q141274866') fail(`${label}: Központi/Q141274866 relationship missing`);
   if (!bmi || bmi.sameAs !== 'https://www.wikidata.org/wiki/Q141274560') fail(`${label}: BMI/Q141274560 relationship missing`);
-  if (!vipach || vipach.sameAs !== 'https://www.wikidata.org/wiki/Q138416887') fail(`${label}: VIPACH/Q138416887 relationship missing`);
+  if (!vipach || !asArray(vipach.sameAs).includes('https://www.wikidata.org/wiki/Q138416887') || !asArray(vipach.sameAs).includes('https://www.vipach.at/#organization')) fail(`${label}: VIPACH/Q138416887 relationship missing`);
 
   if (requireHipstudio) {
     const hip = affiliations.find((entry) => entry?.['@id'] === HIPSTUDIO_ID);
@@ -58,9 +58,9 @@ function validatePersonGraph(data, label, requireHipstudio = false) {
     if (!String(hip.description || '').includes('founded HIPStudio')) fail(`${label}: HIPStudio founder semantics missing`);
     if (!String(hip.description || '').includes('does not imply current ownership')) fail(`${label}: HIPStudio founder/current-ownership boundary missing`);
     const hipNode = graph.find((node) => node?.['@id'] === HIPSTUDIO_ID);
-    if (!hipNode || hipNode.founder?.['@id'] !== PERSON_ID || hipNode.foundingDate !== '2006-03-15') fail(`${label}: HIPStudio node/founder/founding-date drift`);
-    const domainProp = (Array.isArray(hipNode.additionalProperty) ? hipNode.additionalProperty : []).find((p) => p?.propertyID === 'domainRegistrationDate');
-    if (!domainProp || domainProp.value !== '2006-02-27') fail(`${label}: HIPStudio domainRegistrationDate 2006-02-27 missing`);
+    if (!hipNode || hipNode.founder?.['@id'] !== PERSON_ID || hipNode.foundingDate !== '2006-02-27') fail(`${label}: HIPStudio node/founder/founding-date drift`);
+    const domainProp = (Array.isArray(hipNode.additionalProperty) ? hipNode.additionalProperty : []).find((p) => p?.propertyID === 'historicalDirectoryDate');
+    if (!domainProp || domainProp.value !== '2006-03-15') fail(`${label}: HIPStudio historicalDirectoryDate 2006-03-15 missing`);
 
   }
 

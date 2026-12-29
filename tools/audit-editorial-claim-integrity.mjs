@@ -77,5 +77,5 @@ assert.equal(oeuvre.institutionalPractice.relatedProfessionalPlatform.intendedPr
 assert(!('role' in oeuvre.institutionalPractice.relatedProfessionalPlatform), 'Retired founder/strategic lead role returned');
 assert.equal(oeuvre.institutionalPractice.relatedProfessionalPlatform.relatedForm,'https://form.vipach.at/');
 assert.equal(oeuvre.institutionalPractice.relatedProfessionalPlatform.relationshipToOeuvre,business.description);
-assert(institutions['@graph'].some(node => node['@id'] === 'https://www.vipach.at/#organization' && node.founder?.['@id'] === 'https://www.banhalmi.art/#about'), 'Verified cultural VIPACH founder role lost');
+assert(institutions['@graph'].some(node => node['@id'] === 'https://vipach.at/#organization' && node.founder?.['@id'] === 'https://www.banhalmi.art/#about'), 'Verified cultural VIPACH founder role lost');
 console.log('VIPACH Business project and transitional controller boundary preserved.');
