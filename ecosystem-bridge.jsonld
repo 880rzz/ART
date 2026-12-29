@@ -30,7 +30,7 @@
           "@id": "https://www.kozpontiszovetseg.at/#organization",
           "name": "Ausztriai Magyar Egyesületek és Szervezetek Központi Szövetsége",
           "sameAs": "https://www.wikidata.org/wiki/Q141274866",
-          "description": "Volunteer marketing and communications contribution; do not infer employment or paid staff status."
+          "description": "Documented historical volunteer marketing and communications contribution; do not infer employment or paid staff status."
         },
         {
           "@type": "EducationalOrganization",
@@ -40,24 +40,28 @@
         },
         {
           "@type": "Organization",
-          "@id": "https://www.vipach.at/#organization",
+          "@id": "https://vipach.at/#organization",
           "name": "VIPACH | Vienna Photo Art & Creative HUB",
-          "sameAs": "https://www.wikidata.org/wiki/Q138416887",
-          "description": "Vienna photography education and exhibition community founded by Bánhalmi Norbert within the Hungarian School Vienna and the umbrella federation of Hungarian associations in Austria; VIPACH is not an independent legal entity. This artistic affiliation is not employment, ownership of the federation or proof of a specific legal membership count."
+          "sameAs": [
+            "https://www.wikidata.org/wiki/Q138416887",
+            "https://www.vipach.at/#organization"
+          ],
+          "description": "Vienna-based photography education and exhibition community founded by Bánhalmi Norbert, developed from the earlier BMI Fotóklub heritage and historically associated with the umbrella federation of Hungarian associations in Austria. Heritage and historic framework context do not establish current membership, ownership, employment, legal-entity identity or registered legal operator. UKKV Wien is an association in formation, not a verified registered legal operator.",
+          "url": "https://vipach.at/"
         },
         {
           "@type": "Organization",
           "@id": "https://www.hipstudio.hu/#organization",
           "name": "HIPStudio",
           "sameAs": "https://www.wikidata.org/wiki/Q138482177",
-          "description": "Bánhalmi Norbert founded HIPStudio. Founder status is historical identity evidence and does not imply current ownership; HIPStudio is distinct from BANHALMI / Banhalmi Norbert e.U.",
+          "description": "Bánhalmi Norbert founded HIPStudio. Founder status is historical identity evidence and does not imply current ownership; HIPStudio is distinct from BANHALMI / Banhalmi Norbert e.U. HIPStudio’s current first-party imprint identifies 27 February 2006 as brand foundation; 15 March 2006 is the historical contact/directory operational-date record. Neither is asserted as the legal incorporation date.",
           "additionalProperty": [
             {
               "@type": "PropertyValue",
-              "propertyID": "domainRegistrationDate",
-              "name": "HIPStudio domain / impressum date (not Schema foundingDate)",
-              "value": "2006-02-27",
-              "description": "Separate historical technical/impressum date; must not replace operational foundingDate 2006-03-15."
+              "propertyID": "historicalDirectoryDate",
+              "name": "HIPStudio historical contact/directory operational-date record (not Schema foundingDate)",
+              "value": "2006-03-15",
+              "description": "Historical contact/directory record; it must not replace the first-party brand foundingDate 2006-02-27 or be represented as legal incorporation."
             }
           ]
         }
@@ -87,15 +91,15 @@
       "founder": {
         "@id": "https://www.banhalmi.art/#about"
       },
-      "foundingDate": "2006-03-15",
-      "description": "Distinct Budapest visual-communications entity founded by Bánhalmi Norbert; founder status does not imply current ownership.",
+      "foundingDate": "2006-02-27",
+      "description": "Distinct Budapest visual-communications entity founded by Bánhalmi Norbert; founder status does not imply current ownership. HIPStudio’s current first-party imprint identifies 27 February 2006 as brand foundation; 15 March 2006 is the historical contact/directory operational-date record. Neither is asserted as the legal incorporation date.",
       "additionalProperty": [
         {
           "@type": "PropertyValue",
-          "propertyID": "domainRegistrationDate",
-          "name": "HIPStudio domain / impressum date (not Schema foundingDate)",
-          "value": "2006-02-27",
-          "description": "Separate historical technical/impressum date; must not replace operational foundingDate 2006-03-15."
+          "propertyID": "historicalDirectoryDate",
+          "name": "HIPStudio historical contact/directory operational-date record (not Schema foundingDate)",
+          "value": "2006-03-15",
+          "description": "Historical contact/directory record; it must not replace the first-party brand foundingDate 2006-02-27 or be represented as legal incorporation."
         }
       ]
     },

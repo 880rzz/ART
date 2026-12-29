@@ -52,7 +52,7 @@
     },
     {
       "phase": "independent studio and communication practice",
-      "context": "Norbert Banhalmi founded HIPStudio on 15 March 2006 (operational founding date; domain/impressum date 27 February 2006 is separate) as a professional photography and visual-communication workshop.",
+      "context": "Norbert Banhalmi founded the HIPStudio professional photography and visual-communication brand on 27 February 2006, per its current first-party imprint. The historical 15 March 2006 contact/directory operational-date record is distinct; neither is asserted as the legal incorporation date.",
       "artisticEffect": "The studio created an independent institutional framework for portraiture, communication, production and the later integration of artistic and applied photographic practice."
     },
     {
@@ -90,21 +90,21 @@
         "role": [
           "founder"
         ],
-        "founded": "2006-03-15",
+        "founded": "2006-02-27",
         "type": "professional photography and visual-communication studio",
         "relationshipToOeuvre": "An independent professional workshop that connected portrait photography, communication and production and became an important institutional precursor of the later BANHALMI practice.",
         "authoritativeSources": [
           "https://www.hipstudio.hu/kapcsolat",
           "https://www.hipstudio.hu/fotozas-arak-idopontfoglalas"
         ],
-        "foundingDate": "2006-03-15",
+        "foundingDate": "2006-02-27",
         "additionalProperty": [
           {
             "@type": "PropertyValue",
-            "propertyID": "domainRegistrationDate",
-            "name": "HIPStudio domain / impressum date (not Schema foundingDate)",
-            "value": "2006-02-27",
-            "description": "Separate historical technical/impressum date; must not replace operational foundingDate 2006-03-15."
+            "propertyID": "historicalDirectoryDate",
+            "name": "HIPStudio historical contact/directory operational-date record (not Schema foundingDate)",
+            "value": "2006-03-15",
+            "description": "Historical contact/directory record; it must not replace the first-party brand foundingDate 2006-02-27 or be represented as legal incorporation."
           }
         ]
       },
@@ -127,15 +127,15 @@
       {
         "name": "VIPACH — Vienna Photo Art & Creative Hub",
         "alternateName": "BMI Fotoklub",
-        "url": "https://www.vipach.at/",
+        "url": "https://vipach.at/",
         "role": [
           "founder",
           "leader"
         ],
         "type": "photography education, creative community and exhibition platform",
-        "historicalContext": "VIPACH developed from the earlier BMI Fotoklub and adopted the VIPACH name from 1 January 2026.",
+        "historicalContext": "VIPACH developed from the earlier BMI Fotoklub and was historically associated with the Central Federation of Hungarian associations in Austria; it adopted the VIPACH name from 1 January 2026.",
         "relationshipToOeuvre": "VIPACH is the educational and community-building layer of the oeuvre, connecting photographic learning, mentoring, exhibitions and international creative cooperation.",
-        "legalStatusNote": "The community initiative is not to be described as an ordinary client organisation or automatically treated as a separate legal entity; use its own imprint for the current organisational framework.",
+        "legalStatusNote": "The community initiative is not an ordinary client organisation. Historical BMI/Central Federation origins do not establish current ownership or membership. UKKV Wien is an association in formation, not a verified registered legal operator; use current legal notices for current responsibilities.",
         "authoritativeSources": [
           "https://www.vipach.at/",
           "https://www.vipach.at/bemutatkoz%C3%A1s",

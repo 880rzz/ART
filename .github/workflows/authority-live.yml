@@ -39,12 +39,15 @@ jobs:
           grep -Fq 'önkéntes' /tmp/person-authority.jsonld
           grep -Fq 'founded HIPStudio' /tmp/person-authority.jsonld
           grep -Fq 'does not imply current ownership' /tmp/person-authority.jsonld
-          grep -Fq '"foundingDate": "2006-03-15"' /tmp/person-authority.jsonld
+          grep -Fq '"foundingDate": "2006-02-27"' /tmp/person-authority.jsonld
+          grep -Fq '"value": "2006-03-15"' /tmp/person-authority.jsonld
+          grep -Fq 'https://vipach.at/#organization' /tmp/person-authority.jsonld
+          grep -Fq 'https://vipach.at/#organization' /tmp/ecosystem-bridge.jsonld
 
           for token in Q56391118 Q141274866 Q141274560 Q138416887 Q138482177; do
             grep -Fq "$token" /tmp/ecosystem-bridge.jsonld
           done
-          grep -Fq 'Volunteer marketing and communications contribution' /tmp/ecosystem-bridge.jsonld
+          grep -Fq 'historical volunteer marketing and communications contribution' /tmp/ecosystem-bridge.jsonld
           grep -Fq 'founded HIPStudio' /tmp/ecosystem-bridge.jsonld
           grep -Fq 'does not imply current ownership' /tmp/ecosystem-bridge.jsonld
 

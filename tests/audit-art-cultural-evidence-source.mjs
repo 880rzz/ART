@@ -17,14 +17,14 @@ for(const path of ['person-authority.jsonld','ecosystem-bridge.jsonld']){
   const visit=(value)=>{
     if(!value || typeof value!=='object')return;
     if(Array.isArray(value)){value.forEach(visit);return;}
-    if(value['@id']==='https://www.vipach.at/#organization')matches.push(value);
+    if(value['@id']==='https://vipach.at/#organization')matches.push(value);
     Object.values(value).forEach(visit);
   };
   visit(data);
   assert.ok(matches.length>0,path+' missing VIPACH identity');
   for(const affiliation of matches){
-    assert.ok(String(affiliation.description||'').includes('not an independent legal entity'),path+' missing role distinction');
-    assert.ok(String(affiliation.description||'').includes('not employment, ownership of the federation'),path+' implies legal ownership');
+    assert.ok(String(affiliation.description||'').includes('UKKV Wien is an association in formation, not a verified registered legal operator'),path+' missing role distinction');
+    assert.ok(String(affiliation.description||'').includes('do not establish current membership, ownership, employment, legal-entity identity or registered legal operator'),path+' implies legal ownership');
   }
 }
 console.log('ART REGE/VIPACH 3L sources and legal-role boundaries consistent.');
